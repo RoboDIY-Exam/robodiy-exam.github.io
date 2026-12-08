@@ -10,7 +10,7 @@
   const poster = t => "assets/posters/" + t.id + ".jpg";
   const diyLabel = n => "DIY ×" + n;
   const diyChip = n => `<span class="diy-chip">${diyLabel(n)}</span>`;
-  // the main evaluation: tasks run on five hidden seeds, two runs each
+  // the main evaluation (pilot): each task run several times per agent
   const main = D.tasks.filter(t => t.astra !== null && !t.long);
   // ---------- evaluation: grouped bars ----------
   function groups(kind) {
@@ -232,10 +232,10 @@
       const row = el("tr", agent.id);
       const name = el("th", null, agent.name);
       name.scope = "row";
-      row.append(name, el("td", "pct", percent + "%"), el("td", "of", wins + " of " + amount(t.runs, "run")));
+      row.append(name, el("td", "pct", percent + "%"));
       rows.append(row);
     });
-    const protocol = t.seedNote || "Five hidden test seeds, two runs each. " + D.agents.map(a => a.name + ": " + a.setup).join(". ") + ".";
+    const protocol = t.seedNote || D.agents.map(a => a.name + ": " + a.setup).join(". ") + ".";
     result.append(table, el("p", "pending", protocol));
   }
 
@@ -252,7 +252,7 @@
       ["Goal", t.goal], ["Why the gripper fails", t.why], ["Tools in the reference solution", t.tools],
       ["DIY", [el("span", "diy-chip", diyLabel(t.diy)), document.createTextNode(" " + amount(t.changes, "tool change") + " in the reference solution")]]
     ];
-    if (t.varies) rows.push(["Changes between test seeds", t.varies]);
+    if (t.varies) rows.push(["Changes between scenes", t.varies]);
     facts.replaceChildren(...rows.flatMap(([key, value]) => {
       const dd = Array.isArray(value) ? el("dd") : el("dd", null, value);
       if (Array.isArray(value)) dd.append(...value);
@@ -261,7 +261,7 @@
     showResults(t);
 
     const runs = [{ label: "Reference solution", src: video(t), poster: poster(t),
-      note: "Hidden reference solution on a held-out test seed, recorded in simulation at real speed. The agents never see it." }];
+      note: "The reference solution, recorded in simulation at real speed. The agents never see it." }];
     if (t.agentVideo) runs.push(t.agentVideo);
     switches.replaceChildren();
     switches.hidden = runs.length === 1;
