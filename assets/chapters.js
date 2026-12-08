@@ -54,7 +54,7 @@
       ["The goal", t.goal],
       ["Why the gripper fails", t.why],
       ["DIY tools", `<span class="diy-chip">DIY ×${ex.diy}</span> ${t.tools || ""}`],
-      ["Changes between seeds", t.varies],
+      ["Changes between scenes", t.varies],
       ["The success check", ex.check]
     ].filter(r => r[1]);
     specEl.innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
