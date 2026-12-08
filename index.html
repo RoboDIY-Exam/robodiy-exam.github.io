@@ -5,9 +5,9 @@
 <meta name="theme-color" content="#0e0e0e">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="icon" href="assets/marks/robodiy-icon-light.svg" type="image/svg+xml">
-<title>RoboDIY: Do It Yourself</title>
-<meta name="description" content="RoboDIY benchmarks AI agents that design, print and use their own robot tools in simulation. Browse the tasks, follow an example and see how agents are evaluated.">
-<meta property="og:title" content="RoboDIY (Do It Yourself)"><meta property="og:description" content="Benchmarking AI Agents That Design, Print, and Use Their Own Robot Tools."><meta property="og:image" content="https://robodiy-exam.github.io/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<title>RoboDIY Exam: Do It Yourself</title>
+<meta name="description" content="RoboDIY Exam benchmarks AI agents that design, print and use their own robot tools in simulation. Browse the tasks, follow an example, see how agents are evaluated and contribute a task.">
+<meta property="og:title" content="RoboDIY Exam (Do It Yourself)"><meta property="og:description" content="Benchmarking AI Agents That Design, Print, and Use Their Own Robot Tools."><meta property="og:image" content="https://robodiy-exam.github.io/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/catalog.css"><link rel="stylesheet" href="assets/research.css">
 <link rel="stylesheet" href="assets/looks-fonts.css"><link rel="stylesheet" href="assets/looks.css"><link rel="stylesheet" href="assets/content-looks.css"><link rel="stylesheet" href="assets/fusion.css">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
@@ -15,7 +15,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="wrap nav-in">
-<a class="brand" href="#main" aria-label="RoboDIY home"><span class="brand-mark" aria-hidden="true"></span><span>Robo<span class="brand-diy">DIY</span></span></a>
+<a class="brand" href="#main" aria-label="RoboDIY Exam home"><span class="brand-mark" aria-hidden="true"></span><span>Robo<span class="brand-diy">DIY</span><span class="brand-exam">Exam</span></span></a>
 <nav class="desktop-nav" aria-label="Main navigation"><a href="#catalog">Tasks</a><a href="#test">Example</a><a href="#eval">Evaluation</a></nav>
 <div class="nav-tools">
 <a class="nav-cta" href="#contribute"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.65"/></svg>Contribute</a></div>
@@ -27,13 +27,13 @@
 <div class="hero-fade" aria-hidden="true"></div>
 <div class="wrap hero-inner">
   <div class="hero-copy">
-    <h1 id="intro-title"><span class="wordmark">Robo<em>DIY</em></span> <span class="expand">(<b>D</b>o <b>I</b>t <b>Y</b>ourself)</span></h1>
+    <h1 id="intro-title"><span class="wordmark">Robo<em>DIY</em> <span class="exam">Exam</span></span> <span class="expand">(<b>D</b>o <b>I</b>t <b>Y</b>ourself)</span></h1>
     <p class="hero-sub">Benchmarking AI Agents That Design, Print, and Use Their Own Robot Tools</p>
     <p class="hero-byline"><span class="authors">Yunbei Zhang, Zijian Jin, Xilun Zhang, Janet Wang, Daoan Zhang, Xiatao Sun, Yiyou Sun, Marco Pavone</span></p>
     <div class="hero-actions">
       <span class="action secondary soon" aria-disabled="true">Paper <small>soon</small></span>
-      <a class="action secondary" href="https://github.com/RoboDIY-Exam/RoboDIY">Code</a>
-      <a class="action primary" href="https://github.com/RoboDIY-Exam/RoboDIY/issues/new?template=task-proposal.yml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.65"/></svg>Propose a task</a>
+      <a class="action secondary" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam">Code</a>
+      <a class="action primary" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/issues/new?template=task-proposal.yml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.65"/></svg>Propose a task</a>
     </div>
   </div>
   <div class="hero-stage" aria-hidden="true"><span class="hero-tip"><svg viewBox="0 0 22 10"><path d="M5 1 1 5l4 4M17 1l4 4-4 4M1 5h20"/></svg>Drag to rotate</span></div>
@@ -63,7 +63,7 @@
   <div class="wrap">
     <div class="catalog-heading task-head">
       <h2 id="t-cat" tabindex="-1">Tasks</h2>
-      <p class="task-lead">In every RoboDIY task, <strong>the robot's stock two-finger gripper fails</strong> for a physical reason. The agent has to find out why, <mark>design a tool from scratch, 3D-print it</mark>, mount it on the arm and <strong>finish the job</strong>. There is <strong>no tool menu</strong>, and a program checks every task under <strong>hidden test conditions</strong>.</p>
+      <p class="task-lead">In every RoboDIY Exam task, <strong>the robot's stock two-finger gripper fails</strong> for a physical reason. The agent has to find out why, <mark>design a tool from scratch, 3D-print it</mark>, mount it on the arm and <strong>finish the job</strong>. There is <strong>no tool menu</strong>, and a program checks every task under <strong>hidden test conditions</strong>.</p>
     </div>
     <ol class="steps" id="steps" aria-label="What happens in a task">
       <li class="step">
@@ -195,12 +195,21 @@
 </section>
 
 
-<section id="contribute" class="section-space contribute" aria-labelledby="contribute-title"><div class="wrap contribute-grid">
-<div><p class="eyebrow"><span aria-hidden="true"></span>Contribute a task</p><h2 id="contribute-title">What should a robot<br><em>build next?</em></h2><p>Have a task that calls for a new tool? Propose it on GitHub with the task proposal template. An idea is enough; a sketch, CAD or a simulator implementation is optional.</p><a class="action primary" href="https://github.com/RoboDIY-Exam/RoboDIY/issues/new?template=task-proposal.yml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.65"/></svg>Propose a task on GitHub</a></div>
+<section id="contribute" class="section-space contribute" aria-labelledby="contribute-title"><div class="wrap">
+<div class="contribute-grid">
+<div><p class="eyebrow"><span aria-hidden="true"></span>Contribute a task</p><h2 id="contribute-title">What should a robot<br><em>build next?</em></h2><p>Have a task that calls for a new tool? Propose it on GitHub with the task proposal template. An idea is enough; a sketch, CAD or a simulator implementation is optional. To build the task yourself, the <code>robodiy-exam</code> command takes it from your scene to the leaderboard.</p><div class="contribute-actions"><a class="action primary" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/issues/new?template=task-proposal.yml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.65"/></svg>Propose a task on GitHub</a><a class="action secondary" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/blob/main/CONTRIBUTING.md">Contributor guide</a></div></div>
 <div class="proposal-example"><h3>A task proposal in three lines</h3><dl><div><dt>The goal</dt><dd>Retrieve one book from a tightly packed shelf.</dd></div><div><dt>The constraint</dt><dd>There is no space between the books for the stock fingers.</dd></div><div><dt>The success check</dt><dd>The requested book ends up flat on the desk.</dd></div></dl></div>
+</div>
+<ol class="contrib-steps" aria-label="From a proposal to the leaderboard">
+<li><h3>Propose</h3><p>Open a task proposal. A maintainer replies, often with questions, and accepts it when it fits.</p><a class="cs-code" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/issues/new?template=task-proposal.yml">task proposal form</a></li>
+<li><h3>Build</h3><p>Write the scene, the instruction, the verifier, a reference solution and the controls that must fail.</p><code>robodiy-exam new</code></li>
+<li><h3>Pass the gate</h3><p>Your reference succeeds twice. Doing nothing, the stock gripper and a wrong tool all fail.</p><code>robodiy-exam check</code></li>
+<li><h3>Run the agents</h3><p>All five official configurations, on your public scene, in both modes, with your own model accounts.</p><code>robodiy-exam baselines</code></li>
+<li><h3>Open a pull request</h3><p>Commit the evidence and upload the videos. We check it and run your reference on a hidden scene.</p><code>robodiy-exam media upload</code></li>
+</ol>
 </div></section>
 <section id="citation" class="citation"><div class="wrap cite-grid">
-<div><h2>Cite RoboDIY</h2><p class="cite-authors">Yunbei Zhang, Zijian Jin, Xilun Zhang, Janet Wang, Daoan Zhang, Xiatao Sun, Yiyou Sun, Marco Pavone</p><p><i>Do It Yourself: Benchmarking AI Agents That Design, Print and Use Their Own Robot Tools</i></p><p class="release-note">Paper and benchmark code coming soon.</p></div>
+<div><h2>Cite RoboDIY Exam</h2><p class="cite-authors">Yunbei Zhang, Zijian Jin, Xilun Zhang, Janet Wang, Daoan Zhang, Xiatao Sun, Yiyou Sun, Marco Pavone</p><p><i>Do It Yourself: Benchmarking AI Agents That Design, Print and Use Their Own Robot Tools</i></p><p class="release-note">Paper coming soon. The benchmark code is on <a href="https://github.com/RoboDIY-Exam/RoboDIY-Exam">GitHub</a>.</p></div>
 <div class="bibtex"><div><span>BibTeX</span><button id="copy-cite" type="button">Copy citation</button><span class="sr-only" id="copy-status" role="status"></span></div>
 <pre id="bibtext">@misc{robodiy2026,
   title  = {Do It Yourself: Benchmarking AI Agents That Design,
@@ -210,7 +219,7 @@
   year   = {2026}
 }</pre></div>
 </div></section></main>
-<footer class="site-foot"><div class="wrap foot-in"><a class="brand" href="#main" aria-label="RoboDIY home"><span class="brand-mark" aria-hidden="true"></span><span>Robo<span class="brand-diy">DIY</span></span></a><span>RoboDIY, 2026</span><a class="foot-link" href="https://github.com/RoboDIY-Exam/robodiy-exam.github.io">Website source</a></div></footer>
+<footer class="site-foot"><div class="wrap foot-in"><a class="brand" href="#main" aria-label="RoboDIY Exam home"><span class="brand-mark" aria-hidden="true"></span><span>Robo<span class="brand-diy">DIY</span><span class="brand-exam">Exam</span></span></a><span>RoboDIY Exam, 2026</span><a class="foot-link" href="https://github.com/RoboDIY-Exam/robodiy-exam.github.io">Website source</a></div></footer>
 <script src="assets/data.js"></script><script src="assets/site.js"></script><script src="assets/chapters.js"></script><script src="assets/page.js"></script>
 <script>(function(){var st=document.getElementById("steps");if(st){if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){st.classList.add("in");io.disconnect();}},{threshold:.25});io.observe(st);}else st.classList.add("in");}})();</script>
 <script>(function(){var h=document.querySelector(".hero3d");setTimeout(function(){if(h&&!h.classList.contains("gl-ready"))h.classList.add("no-gl");},6000);})();</script>
