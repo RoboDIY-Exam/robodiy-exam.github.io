@@ -24,7 +24,7 @@
   <h1>Contribute a task</h1>
   <p class="guide-lead">Everything you need to turn a robot job the stock gripper cannot do into a RoboDIY Exam task: what you hand in,
   how you know it passes, and every step with its commands.</p>
-  <div class="guide-actions"><a class="action primary" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/fork"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.65"/></svg>Fork on GitHub</a><a class="action secondary" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/blob/main/tasks/README.md">Task list</a></div>
+  <div class="guide-actions"><a class="action primary" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/fork"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.65"/></svg>Fork on GitHub</a><a class="action secondary" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam">Code on GitHub</a></div>
 </div></section>
 <div class="wrap guide-grid">
   <nav class="guide-toc" aria-label="On this page"><p>On this page</p><ol id="toc"></ol></nav>
@@ -40,7 +40,7 @@ reason a person would recognise, and that a 3D-printed tool (or a few) makes pos
 <li><code>tasks/&lt;name&gt;-privileged/</code>, which <code>robodiy sync</code> writes for you.</li>
 <li>A pull request on our media dataset on Hugging Face with the videos: the reference solution, its poster, and the
   ten model runs with the agents' logs. <code>robodiy media upload</code> makes it.</li>
-<li>A pull request on GitHub with the two folders. That is the whole submission: no approval is needed beforehand.</li>
+<li>A pull request on GitHub with the two folders.</li>
 </ul>
 <p><strong>How you know it passes</strong></p>
 <p><code>robodiy review tasks/&lt;name&gt;-standard</code> runs the same checks we run on your pull request. When it ends with
@@ -63,11 +63,9 @@ your reference solution once ourselves, and merge.</p>
 <h2>Steps</h2>
 <ol>
 <li>
-<p><strong>Pick a job.</strong> Choose a robot job the stock gripper cannot do for a physical reason, and check it against
-   <a href="#what-makes-a-good-task">What makes a good task</a> and the <a href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/blob/main/tasks/README.md">task list</a> (no two tasks alike). You do
-   not need our approval to start: build the task and open the pull request when it is done. If you would like
-   feedback on the idea first, open a <a href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/issues/new?template=task-proposal.yml">task idea</a>
-   issue or a draft pull request; we answer when we can, and you do not need to wait for it.</p>
+<p><strong>Pick a job.</strong> Choose a robot job the stock gripper cannot do, for a physical reason
+   (<a href="#what-makes-a-good-task">What makes a good task</a>). Build it as your task with the steps below, and open a pull
+   request when it is done.</p>
 </li>
 <li>
 <p><strong>Set up, once.</strong> You need Linux with an RTX-class NVIDIA GPU, Docker with the NVIDIA Container Toolkit, Python 3.11
