@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: RoboDIY project page
+  - name: Propose a task
+    url: https://github.com/RoboDIY-Exam/RoboDIY/issues/new?template=task-proposal.yml
+    about: Tasks are proposed, built and reviewed in the RoboDIY repository (see its CONTRIBUTING.md).
+  - name: RoboDIY Exam site
     url: https://robodiy-exam.github.io/
     about: Browse the existing tasks before proposing a new one.
