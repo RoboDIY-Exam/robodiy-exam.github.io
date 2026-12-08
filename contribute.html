@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0e0e0e">
 <link rel="icon" href="assets/marks/robodiy-icon-light.svg" type="image/svg+xml">
 <title>Contribute a task · RoboDIY Exam</title>
-<meta name="description" content="How to contribute a task to RoboDIY Exam: propose it, build it with the robodiy command, pass the gate, test the official models, check it with robodiy review and open the pull request.">
+<meta name="description" content="How to contribute a task to RoboDIY Exam: build it with the robodiy command, pass the gate, test the official models, check it with robodiy review and open the pull request.">
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/looks-fonts.css"><link rel="stylesheet" href="assets/looks.css">
 <link rel="stylesheet" href="assets/content-looks.css"><link rel="stylesheet" href="assets/fusion.css"><link rel="stylesheet" href="assets/guide.css">
 </head>
@@ -24,7 +24,7 @@
   <h1>Contribute a task</h1>
   <p class="guide-lead">Everything you need to turn a robot job the stock gripper cannot do into a RoboDIY Exam task: what you hand in,
   how you know it passes, and every step with its commands.</p>
-  <div class="guide-actions"><a class="action primary" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/issues/new?template=task-proposal.yml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.65"/></svg>Propose a task</a><a class="action secondary" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam">Code on GitHub</a></div>
+  <div class="guide-actions"><a class="action primary" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/fork"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.65"/></svg>Fork on GitHub</a><a class="action secondary" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/blob/main/tasks/README.md">Task list</a></div>
 </div></section>
 <div class="wrap guide-grid">
   <nav class="guide-toc" aria-label="On this page"><p>On this page</p><ol id="toc"></ol></nav>
@@ -40,7 +40,7 @@ reason a person would recognise, and that a 3D-printed tool (or a few) makes pos
 <li><code>tasks/&lt;name&gt;-privileged/</code>, which <code>robodiy sync</code> writes for you.</li>
 <li>A pull request on our media dataset on Hugging Face with the videos: the reference solution, its poster, and the
   ten model runs with the agents' logs. <code>robodiy media upload</code> makes it.</li>
-<li>A pull request on GitHub with the two folders, linked to your proposal.</li>
+<li>A pull request on GitHub with the two folders. That is the whole submission: no approval is needed beforehand.</li>
 </ul>
 <p><strong>How you know it passes</strong></p>
 <p><code>robodiy review tasks/&lt;name&gt;-standard</code> runs the same checks we run on your pull request. When it ends with
@@ -63,11 +63,11 @@ your reference solution once ourselves, and merge.</p>
 <h2>Steps</h2>
 <ol>
 <li>
-<p><strong>Propose.</strong> Open a <a href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/issues/new?template=task-proposal.yml">task proposal</a>:
-   the goal, why the stock gripper fails, what changes between scenes, and how success is checked. An idea is
-   enough; a sketch, CAD or a simulator scene helps. A maintainer replies, usually with questions, and labels the
-   issue <code>proposal-accepted</code> when it fits. Wait for that label before building the whole task: the questions often
-   change the scene or the success conditions.</p>
+<p><strong>Pick a job.</strong> Choose a robot job the stock gripper cannot do for a physical reason, and check it against
+   <a href="#what-makes-a-good-task">What makes a good task</a> and the <a href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/blob/main/tasks/README.md">task list</a> (no two tasks alike). You do
+   not need our approval to start: build the task and open the pull request when it is done. If you would like
+   feedback on the idea first, open a <a href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/issues/new?template=task-proposal.yml">task idea</a>
+   issue or a draft pull request; we answer when we can, and you do not need to wait for it.</p>
 </li>
 <li>
 <p><strong>Set up, once.</strong> You need Linux with an RTX-class NVIDIA GPU, Docker with the NVIDIA Container Toolkit, Python 3.11
@@ -92,7 +92,7 @@ your reference solution once ourselves, and merge.</p>
 <p>The name is four or five lowercase words joined by dashes that say what is done (<code>ball-bearing-press-fit</code>,
    <code>book-from-packed-shelf</code>), and no other task uses it. The setting is where the task happens: kitchen, home,
    industrial (a factory or workshop), lab, hospital or electronics; for anywhere else, use <code>other</code> and name it in
-   <code>setting_other</code> (say so in the proposal, and we may add it to the list).</p>
+   <code>setting_other</code> (say so in the pull request, and we may add it to the list).</p>
 <p>You write one folder, <code>tasks/&lt;name&gt;-standard/</code>. Fill in every <code>&lt;...&gt;</code> and write <code>task.toml</code> ([metadata]),
    <code>instruction.md</code> (<code>## The task</code>), <code>README.md</code> (the paragraph shown on the site), <code>card.md</code> (the full description),
    <code>environment/sim/task/scene.py</code>, <code>tests/verify.py</code>, <code>solution/</code> and <code>controls/</code>. The template's comments,
@@ -149,8 +149,8 @@ your reference solution once ourselves, and merge.</p>
 <p><code>bash
    robodiy media upload $T          # opens the pull request with the videos on Hugging Face and prints its link
    git push origin task/&lt;name&gt;      # then open the pull request on GitHub</code></p>
-<p>On GitHub, open a pull request from <code>task/&lt;name&gt;</code> with only your two task folders. The template asks for the
-   proposal number, what <code>robodiy review</code> printed and the media link. Leave <code>tasks/README.md</code> alone: we update the list of tasks
+<p>On GitHub, open a pull request from <code>task/&lt;name&gt;</code> with only your two task folders. The template asks for what
+   <code>robodiy review</code> printed and the media link. Leave <code>tasks/README.md</code> alone: we update the list of tasks
    and contributors when we merge.</p>
 <ol>
 <li><strong>Review.</strong> We check the evidence (<code>robodiy review</code>), read the scene, the verifier and the
