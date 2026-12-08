@@ -1,0 +1,38 @@
+/* RoboDIY Exam contributor guide: CONTRIBUTING.md as a page of the site, in the site's own tokens. */
+.guide-hero { padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
+.guide-hero h1 { margin: .9rem 0 1rem; font: 700 clamp(3rem, 6.4vw, 5.6rem)/.9 var(--type-heading); letter-spacing: -.01em; color: var(--ink); }
+.guide-lead { max-width: 60ch; margin: 0 0 1.6rem; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.5; color: var(--muted); }
+.guide-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+.guide-grid { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(2.2rem, 5vw, 4rem) 5rem; align-items: start; }
+.guide-toc { position: sticky; top: 5.6rem; max-height: calc(100vh - 7rem); overflow: auto; font-size: .9rem; }
+.guide-toc p { margin: 0 0 .8rem; font: 500 .74rem/1 var(--type-mono); letter-spacing: .06em; color: var(--accent); }
+.guide-toc ol { list-style: none; margin: 0; padding: 0; }
+.guide-toc li { margin: .15rem 0; }
+.guide-toc ol ol { margin: .2rem 0 .5rem .9rem; padding-left: .7rem; border-left: 1px solid var(--line); counter-reset: st; }
+.guide-toc ol ol li { counter-increment: st; }
+.guide-toc ol ol li a::before { content: counter(st) ". "; font-family: var(--type-mono); font-size: .8em; color: var(--muted); }
+.guide-toc a { display: block; padding: .22rem 0; color: var(--ink); text-decoration: none; opacity: .82; }
+.guide-toc a:hover { opacity: 1; color: var(--accent); }
+.guide-toc a:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+
+.guide-body { max-width: 50rem; color: var(--ink); font-size: 1rem; line-height: 1.65; }
+.guide-body h2 { margin: 3rem 0 1rem; padding-top: 1.4rem; border-top: 1px solid var(--outline); font: 600 clamp(1.6rem, 2.6vw, 2.1rem)/1.1 var(--type-heading); letter-spacing: .005em; scroll-margin-top: 5.5rem; }
+.guide-body h2:first-child { margin-top: 0; }
+.guide-body p { margin: 0 0 1rem; }
+.guide-body p strong:first-child { color: var(--ink); }
+.guide-body a { color: var(--accent); text-underline-offset: .18em; }
+.guide-body ul, .guide-body ol { margin: 0 0 1.2rem; padding-left: 1.3rem; }
+.guide-body li { margin: .35rem 0; }
+.guide-body li::marker { color: var(--accent); font-family: var(--type-mono); }
+.guide-body > ol > li { margin: 1.4rem 0; padding-left: .3rem; scroll-margin-top: 5.5rem; }
+.guide-body > ol > li > p:first-child strong:first-child { font: 600 1.15rem/1.3 var(--type-heading); letter-spacing: .01em; color: var(--ink); }
+.guide-body code { font-family: var(--type-mono); font-size: .86em; color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); padding: .08rem .32rem; border-radius: 3px; }
+.guide-body pre { margin: .2rem 0 1.2rem; padding: 1rem 1.1rem; overflow-x: auto; background: #10161d; border: 1px solid var(--line); border-radius: 5px; }
+.guide-body pre code { display: block; padding: 0; background: none; font-size: .82rem; line-height: 1.65; color: #d7e0e7; white-space: pre; }
+.guide-source { margin-top: 3rem !important; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .86rem; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .guide-grid { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .guide-toc { position: static; max-height: none; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 5px; }
+}
