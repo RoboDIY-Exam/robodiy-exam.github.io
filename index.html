@@ -80,7 +80,7 @@
       </li>
       <li class="step">
         <svg viewBox="0 0 120 96" aria-hidden="true"><circle class="d" pathLength="1" cx="60" cy="46" r="30"/><path class="d c" pathLength="1" d="M46 47l10 10 19-22"/><path class="d" pathLength="1" d="M20 88h6M34 88h6M48 88h6M62 88h6M76 88h6" opacity=".7"/></svg>
-        <span class="n">Verify</span><h3>A program checks the result</h3><p>Five hidden test seeds per task. Sizes, masses and friction change between them.</p>
+        <span class="n">Verify</span><h3>A program checks the result</h3><p>It reads the recorded episode, with no learned judge. Sizes, masses and friction change from scene to scene.</p>
       </li>
     </ol>
     <div class="catalog-bar">
@@ -125,7 +125,7 @@
   <div class="wrap">
     <header class="research-head">
       <h2 id="t-test">Example</h2>
-      <p>Three tasks that need one, two and three printed tools. Each video is the hidden reference solution on a held-out test seed: where the stock gripper fails, what each DIY tool does and how the verifier checks the result.</p>
+      <p>Three tasks that need one, two and three printed tools. Each video is the task's reference solution: where the stock gripper fails, what each DIY tool does and how the verifier checks the result.</p>
     </header>
     <div id="player" class="walkthrough">
       <div class="ex-tabs" role="tablist" aria-label="Reference task"></div>
@@ -158,12 +158,13 @@
       <div class="spec-card">
         <h3>How every task is run</h3>
         <dl>
-          <div><dt>Test seeds</dt><dd>Five hidden seeds per task. Sizes, masses, friction and other properties change between them.</dd></div>
-          <div><dt>Practice</dt><dd>Up to two practice runs on a separate instance of the task.</dd></div>
+          <div><dt>One episode</dt><dd>The agent drives the robot live and the episode it plays is the one graded: no resets, no practice run.</dd></div>
+          <div><dt>Senses</dt><dd>Cameras with depth, wrist force and touch. A privileged mode also reports the exact poses and sizes of the objects.</dd></div>
+          <div><dt>Scenes</dt><dd>Sizes, masses, friction and other properties change from scene to scene. What the task calls hidden is never reported.</dd></div>
           <div><dt>Design</dt><dd>The agent writes each tool's geometry and chooses its material.</dd></div>
           <div><dt>Printer</dt><dd>Checks that the part can be made, then gives it real mass and friction.</dd></div>
-          <div><dt>Tool changer</dt><dd>Mounts a printed part or the stock fingers when the program asks.</dd></div>
-          <div><dt>Reference</dt><dd>A hidden reference solution passes every seed. The stock gripper alone fails.</dd></div>
+          <div><dt>Tool changer</dt><dd>Mounts a printed part or the stock fingers when the agent asks.</dd></div>
+          <div><dt>Reference</dt><dd>A reference solution passes the task. The stock gripper alone fails.</dd></div>
         </dl>
       </div>
     </div>
@@ -175,15 +176,15 @@
   <div class="wrap">
     <header class="research-head">
       <h2 id="t-eval">Evaluation</h2>
-      <p>We test state-of-the-art coding agents, currently GPT-6 Astra and GPT-6 Luna, on 19 tasks with five hidden test seeds each. <strong>Even the best agent fails more than half its runs.</strong></p>
+      <p>We test state-of-the-art coding agents, currently GPT-6 Astra and GPT-6 Luna, on 19 tasks. <strong>Even the best agent fails more than half its runs.</strong></p>
     </header>
     <div class="result-summary">
-      <div class="model-result model-astra"><h3>GPT-6 Astra</h3><strong>46<span>%</span></strong><small>87 of 190 runs, high reasoning</small></div>
-      <div class="model-result model-luna"><h3>GPT-6 Luna</h3><strong>7<span>%</span></strong><small>14 of 190 runs, extra-high reasoning</small></div>
+      <div class="model-result model-astra"><h3>GPT-6 Astra</h3><strong>46<span>%</span></strong><small>high reasoning</small></div>
+      <div class="model-result model-luna"><h3>GPT-6 Luna</h3><strong>7<span>%</span></strong><small>extra-high reasoning</small></div>
       <div class="result-finding">
         <h3>More DIY, lower success.</h3>
         <p>Astra completed <span class="nw">54% of runs at <span class="diy-chip">DIY ×1</span>,</span> <span class="nw">43% at <span class="diy-chip">DIY ×2</span></span> and <span class="nw">30% at <span class="diy-chip">DIY ×3</span>.</span></p>
-        <p>Across three additional long-horizon tasks, Astra passed 2 of 15 runs and Luna passed none.</p>
+        <p>On three additional long-horizon tasks, Astra solved 13% of runs and Luna none.</p>
       </div>
     </div>
     <div class="chart-key" aria-label="Chart legend"><span><i class="astra"></i>GPT-6 Astra</span><span><i class="luna"></i>GPT-6 Luna</span></div>
@@ -197,15 +198,15 @@
 
 <section id="contribute" class="section-space contribute" aria-labelledby="contribute-title"><div class="wrap">
 <div class="contribute-grid">
-<div><p class="eyebrow"><span aria-hidden="true"></span>Contribute a task</p><h2 id="contribute-title">What should a robot<br><em>build next?</em></h2><p>Have a task that calls for a new tool? Propose it on GitHub with the task proposal template. An idea is enough; a sketch, CAD or a simulator implementation is optional. To build the task yourself, the <code>robodiy-exam</code> command takes it from your scene to the leaderboard.</p><div class="contribute-actions"><a class="action primary" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/issues/new?template=task-proposal.yml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.65"/></svg>Propose a task on GitHub</a><a class="action secondary" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/blob/main/CONTRIBUTING.md">Contributor guide</a></div></div>
+<div><p class="eyebrow"><span aria-hidden="true"></span>Contribute a task</p><h2 id="contribute-title">What should a robot<br><em>build next?</em></h2><p>Have a task that calls for a new tool? Propose it on GitHub with the task proposal template. An idea is enough; a sketch, CAD or a simulator implementation is optional. To build the task yourself, the <code>robodiy</code> command takes it from your scene to the leaderboard.</p><div class="contribute-actions"><a class="action primary" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/issues/new?template=task-proposal.yml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.65"/></svg>Propose a task on GitHub</a><a class="action secondary" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/blob/main/CONTRIBUTING.md">Contributor guide</a></div></div>
 <div class="proposal-example"><h3>A task proposal in three lines</h3><dl><div><dt>The goal</dt><dd>Retrieve one book from a tightly packed shelf.</dd></div><div><dt>The constraint</dt><dd>There is no space between the books for the stock fingers.</dd></div><div><dt>The success check</dt><dd>The requested book ends up flat on the desk.</dd></div></dl></div>
 </div>
 <ol class="contrib-steps" aria-label="From a proposal to the leaderboard">
 <li><h3>Propose</h3><p>Open a task proposal. A maintainer replies, often with questions, and accepts it when it fits.</p><a class="cs-code" href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/issues/new?template=task-proposal.yml">task proposal form</a></li>
-<li><h3>Build</h3><p>Write the scene, the instruction, the verifier, a reference solution and the controls that must fail.</p><code>robodiy-exam new</code></li>
-<li><h3>Pass the gate</h3><p>Your reference succeeds twice. Doing nothing, the stock gripper and a wrong tool all fail.</p><code>robodiy-exam check</code></li>
-<li><h3>Run the agents</h3><p>All five official configurations, on your public scene, in both modes, with your own model accounts.</p><code>robodiy-exam baselines</code></li>
-<li><h3>Open a pull request</h3><p>Commit the evidence and upload the videos. We check it and run your reference on a hidden scene.</p><code>robodiy-exam media upload</code></li>
+<li><h3>Build</h3><p>Write the scene, the instruction, the verifier, a reference solution and the controls that must fail.</p><code>robodiy new</code></li>
+<li><h3>Pass the gate</h3><p>Your reference succeeds twice. Doing nothing, the stock gripper and a wrong tool all fail.</p><code>robodiy check</code></li>
+<li><h3>Test the models</h3><p>Each of the five official models, once in each mode. All it needs is your ChatGPT or Claude account.</p><code>robodiy eval</code></li>
+<li><h3>Open a pull request</h3><p>Commit the evidence and upload the videos. We check it, run your reference ourselves and merge it.</p><code>robodiy media upload</code></li>
 </ol>
 </div></section>
 <section id="citation" class="citation"><div class="wrap cite-grid">
