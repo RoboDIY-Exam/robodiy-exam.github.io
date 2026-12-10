@@ -105,9 +105,9 @@
   function amount(n, noun) { return n + " " + noun + (n === 1 ? "" : "s"); }
 
   // Lead with one example per setting, then keep the source order for the full collection.
-  const examples = ["t1-b", "t3-c", "t7-h", "t14-c", "s-battery", "t16-c"];
+  const examples = ["t1-b", "assemble-keyed-control-box", "t7-h", "t14-c", "s-battery", "replace-valve-cover-gasket"];
   const lead = examples.map(id => D.tasks.find(task => task.id === id)).filter(Boolean);
-  const catalogue = lead.concat(D.tasks.filter(task => !examples.includes(task.id)));
+  const catalogue = lead.concat(D.tasks.filter(task => !examples.includes(task.id) && task.catalog !== false));  // catalog: false = an old card a ported task replaces (kept for the pilot charts)
 
   const PREVIEW_RATE = 4;   // hover previews and the task dialog run at 4x: the recordings are minutes long
   function attachPreview(card, media, t) {
@@ -245,7 +245,7 @@
     grid.querySelectorAll("video").forEach(v => v.pause());
     const meta = [t.code, t.setting, t.body];
     if (t.long) meta.push("Long horizon");
-    $("#m-meta").textContent = meta.join(" · ");
+    $("#m-meta").textContent = meta.filter(Boolean).join(" · ");
     $("#m-title").textContent = t.name;
     const facts = $("#m-facts");
     const rows = [
