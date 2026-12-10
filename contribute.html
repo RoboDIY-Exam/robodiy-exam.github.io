@@ -34,127 +34,135 @@ reason a person would recognise, and that a 3D-printed tool (or a few) makes pos
 <h2>In short</h2>
 <p><strong>What you hand in</strong></p>
 <ul>
-<li><code>tasks/&lt;name&gt;-standard/</code>, the folder you write: the scene, the instruction, the verifier, a reference solution, the
-  controls that must fail, a README and a card. Its <code>gate/</code> folder holds the evidence the commands below write: the
-  gate's episodes and the ten runs of the official models.</li>
+<li><code>tasks/&lt;name&gt;-standard/</code>, the folder you write: the scene, the instruction, the verifier, a README and a card. Its
+<code>gate/report.json</code> is the gate&#39;s summary, written by <code>robodiy check</code>.</li>
 <li><code>tasks/&lt;name&gt;-privileged/</code>, which <code>robodiy sync</code> writes for you.</li>
-<li>A pull request on our media dataset on Hugging Face with the videos: the reference solution, its poster, and the
-  ten model runs with the agents' logs. <code>robodiy media upload</code> makes it.</li>
-<li>A pull request on GitHub with the two folders.</li>
+<li>The task&#39;s <strong>private part</strong>, which never goes on GitHub: the reference solution, the controls that must fail and the
+records of the gate&#39;s episodes. You keep it in <code>private/&lt;name&gt;/</code> (git-ignored), and <code>robodiy pack</code> puts it in one zip
+that you email to the maintainers.</li>
+<li>A pull request on our media dataset on Hugging Face with the reference&#39;s video and poster. <code>robodiy media upload</code>
+makes it.</li>
+<li>A pull request on GitHub with the two folders, the gate&#39;s summary and the media link.</li>
 </ul>
+<p><strong>Why the reference is private.</strong> The tasks are an exam: a published solution would let a model (or its training
+data) learn the answer instead of finding it. So the reference program, its designs, the controls (a wrong-tool control
+is usually the reference with another tool) and the gate&#39;s episode records stay with the maintainers.</p>
 <p><strong>How you know it passes</strong></p>
-<p><code>robodiy review tasks/&lt;name&gt;-standard</code> runs the same checks we run on your pull request. When it ends with
-<code>evidence: ok</code>, your task has passed everything we check on your side: the gate, the ten model runs, and that nothing
-changed after them. We run the same command on your pull request; then we read the task, watch the videos and run
-your reference solution once ourselves, and merge.</p>
+<p><code>robodiy review tasks/&lt;name&gt;-standard</code> runs the same checks we run with your package. When it ends with
+<code>evidence: ok</code>, your task has passed everything we check on your side: the gate, that the private part is the one the
+gate used, and that nothing changed after it. We run the same command with your package unpacked; then we read the
+task, watch the video and run your reference once ourselves on a scene of our own, and merge.</p>
 <h2>What makes a good task</h2>
 <ol>
 <li><strong>The stock gripper fails, for a stated reason.</strong> A competent program with the stock fingers scores 0, and
-   <code>controls/stock_only.py</code> shows it (a part lies flush in a pocket, a gap is narrower than the fingers, a force would
-   damage the part).</li>
+the control <code>stock_only.py</code> shows it (a part lies flush in a pocket, a gap is narrower than the fingers, a force would
+damage the part).</li>
 <li><strong>It can be solved.</strong> A reference solution that uses only the robot API and printed tools succeeds on your scene,
-   and on any other scene drawn from its ranges, every time.</li>
+and on any other scene drawn from its ranges, every time.</li>
 <li><strong>It needs judgement, not a recipe.</strong> Something that matters changes from scene to scene and can only be found by
-   touch (a press force, a seat depth, a spring stiffness), and the instruction does not say which tool to make.</li>
+touch (a press force, a seat depth, a spring stiffness), and the instruction does not say which tool to make.</li>
 <li><strong>It is honest physics.</strong> Gravity on, no welds or teleports; any modelled mechanism (a spring-loaded press fit) is
-   declared in the card.</li>
+declared in the card.</li>
 </ol>
-<p>Today's strong agents should rarely solve a good task, but they should get somewhere: stage progress shows how far.</p>
+<p>Today&#39;s strong agents should rarely solve a good task, but they should get somewhere: stage progress shows how far.</p>
 <h2>Steps</h2>
 <ol>
-<li>
-<p><strong>Pick a job.</strong> Choose a robot job the stock gripper cannot do, for a physical reason
-   (<a href="#what-makes-a-good-task">What makes a good task</a>). Build it as your task with the steps below, and open a pull
-   request when it is done.</p>
+<li><p><strong>Pick a job.</strong> Choose a robot job the stock gripper cannot do, for a physical reason
+(<a href="#what-makes-a-good-task">What makes a good task</a>). Build it as your task with the steps below, and open a pull
+request when it is done.</p>
 </li>
-<li>
-<p><strong>Set up, once.</strong> You need Linux with an RTX-class NVIDIA GPU, Docker with the NVIDIA Container Toolkit, Python 3.11
-   or newer and about 80 GB of disk (<a href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/blob/main/README.md#requirements">README</a>). Fork the repository, then:</p>
-</li>
-</ol>
-<p><code>bash
-   git clone https://github.com/&lt;you&gt;/RoboDIY-Exam &amp;&amp; cd RoboDIY-Exam
-   pip install -e ".[media]"                          # the robodiy command, and the Hugging Face client
-   uv tool install --python 3.12 harbor==0.28.0       # Harbor runs every episode
-   robodiy platform build                             # the simulator and agent images, built on your machine</code></p>
+<li><p><strong>Set up, once.</strong> You need Linux with an RTX-class NVIDIA GPU, Docker with the NVIDIA Container Toolkit, Python 3.11
+or newer and about 80 GB of disk (<a href="README.md#requirements">README</a>). Fork the repository, then:</p>
+<pre><code class="language-bash">git clone https://github.com/&lt;you&gt;/RoboDIY-Exam &amp;&amp; cd RoboDIY-Exam
+pip install -e &quot;.[media]&quot;                          # the robodiy command, and the Hugging Face client
+uv tool install --python 3.12 harbor==0.28.0       # Harbor runs every episode
+robodiy platform build                             # the simulator and agent images, built on your machine
+</code></pre>
 <p>For the model runs in step 6 you also need your own accounts: a ChatGPT login for Codex (<code>npm i -g @openai/codex</code>,
-   then <code>codex login</code>) or an <code>OPENAI_API_KEY</code>, and a Claude token (<code>npm i -g @anthropic-ai/claude-code</code>, then
-   <code>claude setup-token</code>, and <code>export CLAUDE_CODE_OAUTH_TOKEN=...</code>) or an <code>ANTHROPIC_API_KEY</code>. For the videos, a
-   Hugging Face account (<code>hf auth login</code>).</p>
-<ol>
-<li><strong>Build the task.</strong></li>
-</ol>
-<p><code>bash
-   git checkout -b task/&lt;name&gt;
-   robodiy new tasks/&lt;name&gt;-standard --setting &lt;setting&gt; --title "&lt;Title&gt;"</code></p>
+then <code>codex login</code>) or an <code>OPENAI_API_KEY</code>, and a Claude token (<code>npm i -g @anthropic-ai/claude-code</code>, then
+<code>claude setup-token</code>, and <code>export CLAUDE_CODE_OAUTH_TOKEN=...</code>) or an <code>ANTHROPIC_API_KEY</code>. For the videos, a
+Hugging Face account (<code>hf auth login</code>).</p>
+</li>
+<li><p><strong>Build the task.</strong></p>
+<pre><code class="language-bash">git checkout -b task/&lt;name&gt;
+robodiy new tasks/&lt;name&gt;-standard --setting &lt;setting&gt; --title &quot;&lt;Title&gt;&quot;
+</code></pre>
 <p>The name is four or five lowercase words joined by dashes that say what is done (<code>ball-bearing-press-fit</code>,
-   <code>book-from-packed-shelf</code>), and no other task uses it. The setting is where the task happens: kitchen, home,
-   industrial (a factory or workshop), lab, hospital or electronics; for anywhere else, use <code>other</code> and name it in
-   <code>setting_other</code> (say so in the pull request, and we may add it to the list).</p>
-<p>You write one folder, <code>tasks/&lt;name&gt;-standard/</code>. Fill in every <code>&lt;...&gt;</code> and write <code>task.toml</code> ([metadata]),
-   <code>instruction.md</code> (<code>## The task</code>), <code>README.md</code> (the paragraph shown on the site), <code>card.md</code> (the full description),
-   <code>environment/sim/task/scene.py</code>, <code>tests/verify.py</code>, <code>solution/</code> and <code>controls/</code>. The template's comments,
-   <a href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/blob/main/docs/task-format.md">docs/task-format.md</a> (including the episode record that <code>verify.py</code> reads) and
-   <a href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/blob/main/docs/scene-api.md">docs/scene-api.md</a> explain every file. <code>robodiy sync</code> writes the rest, including
-   <code>tasks/&lt;name&gt;-privileged/</code>, and <code>robodiy lint</code> tells you what is still missing. A coding agent can help:
-   <a href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/blob/main/skills/robodiy-contribute/SKILL.md">skills/robodiy-contribute</a> walks it through the steps.</p>
-<ol>
-<li><strong>Make the reference solution work.</strong></li>
-</ol>
-<p><code>bash
-   T=tasks/&lt;name&gt;-standard
-   robodiy sync $T &amp;&amp; robodiy lint $T
-   robodiy grade $T $T/solution/program.py --designs $T/solution/designs --video     # one episode; until reward 1
-   robodiy grade $T $T/solution/program.py --designs $T/solution/designs --seeds 21,22,23,24,25,26,27,28,29,30</code></p>
+<code>book-from-packed-shelf</code>), and no other task uses it. The setting is where the task happens: kitchen, home,
+industrial (a factory or workshop), lab, hospital or electronics; for anywhere else, use <code>other</code> and name it in
+<code>setting_other</code> (say so in the pull request, and we may add it to the list).</p>
+<p>You write one folder, <code>tasks/&lt;name&gt;-standard/</code>, and its private part, <code>private/&lt;name&gt;/</code> (<code>robodiy new</code> makes both;
+<code>private/</code> is git-ignored). In the task folder, fill in every <code>&lt;...&gt;</code> and write <code>task.toml</code> ([metadata]),
+<code>instruction.md</code> (<code>## The task</code>), <code>README.md</code> (the paragraph shown on the site), <code>card.md</code> (the full description),
+<code>environment/sim/task/scene.py</code> and <code>tests/verify.py</code>. In the private part write the reference
+(<code>solution/program.py</code> and its designs in <code>solution/designs/</code>), the controls (<code>controls/stock_only.py</code>, any other
+control such as <code>controls/wrong_tool.py</code>, their designs in <code>controls/designs/</code>) and <code>REFERENCE.md</code> (the reference&#39;s
+steps; the public card does not describe them). The template&#39;s comments,
+<a href="docs/task-format.md">docs/task-format.md</a> (including the episode record that <code>verify.py</code> reads) and
+<a href="docs/scene-api.md">docs/scene-api.md</a> explain every file. <code>robodiy sync</code> writes the rest, including
+<code>tasks/&lt;name&gt;-privileged/</code>, and <code>robodiy lint</code> tells you what is still missing. A coding agent can help:
+<a href="skills/robodiy-contribute/SKILL.md">skills/robodiy-contribute</a> walks it through the steps.</p>
+</li>
+<li><p><strong>Make the reference solution work.</strong></p>
+<pre><code class="language-bash">T=tasks/&lt;name&gt;-standard; P=private/&lt;name&gt;
+robodiy sync $T &amp;&amp; robodiy lint $T
+robodiy grade $T $P/solution/program.py --designs $P/solution/designs --video     # one episode; until reward 1
+robodiy grade $T $P/solution/program.py --designs $P/solution/designs --seeds 21,22,23,24,25,26,27,28,29,30
+</code></pre>
 <p>The reference solution is a program <code>run(api)</code> that drives the robot through the same requests an agent has. It
-   runs in the privileged mode (it may read the poses <code>observe()</code> reports); the hidden properties it must find by
-   touch, like an agent. <code>grade</code> prints the reward and the trial folder: read <code>verifier/result.json</code> (every success
-   condition and stage) and watch <code>verifier/replay.mp4</code>. We run your reference once more on a scene of our own, drawn
-   from the same ranges as yours, so check it on 20 more seeds (<code>--seeds</code> takes a list) and tune it until it passes
-   them all with a margin. Run each control the same way: it must fail, on every seed you try.</p>
-<ol>
-<li><strong>Record and pass the gate.</strong></li>
-</ol>
-<p><code>bash
-   robodiy record $T     # media/oracle.mp4 and media/poster.jpg: the reference solution's video, full quality
-   robodiy check $T      # the gate; writes gate/</code></p>
+runs in the privileged mode (it may read the poses <code>observe()</code> reports); the hidden properties it must find by
+touch, like an agent. <code>grade</code> prints the reward and the trial folder: read <code>verifier/result.json</code> (every success
+condition and stage) and watch <code>verifier/replay.mp4</code>. We run your reference once more on a scene of our own, drawn
+from the same ranges as yours, so check it on 20 more seeds (<code>--seeds</code> takes a list) and tune it until it passes
+them all with a margin. Run each control the same way: it must fail, on every seed you try.</p>
+</li>
+<li><p><strong>Record and pass the gate.</strong></p>
+<pre><code class="language-bash">robodiy record $T     # media/oracle.mp4 and media/poster.jpg: the reference solution&#39;s video, full quality
+robodiy check $T      # the gate; writes gate/report.json and the episodes&#39; records in private/&lt;name&gt;/gate/trials/
+</code></pre>
 <p>Watch the video: it is what people see of your task. <code>robodiy check</code> is the gate: lint; the reference solution
-   succeeds twice on your scene and ends in the same state both times; doing nothing fails; every control fails. It
-   writes what every episode showed to <code>gate/</code>.</p>
-<ol>
-<li><strong>Test the official models.</strong></li>
-</ol>
-<p><code>bash
-   robodiy eval $T       # the five official models, each in both modes: ten episodes; writes gate/models/</code></p>
+succeeds twice on your scene and ends in the same state both times; doing nothing fails; every control fails. It
+writes its summary to <code>gate/report.json</code> (public, with the task) and what every episode showed to
+<code>private/&lt;name&gt;/gate/trials/</code> (private).</p>
+</li>
+<li><p><strong>Test the official models (optional).</strong></p>
+<pre><code class="language-bash">robodiy eval $T       # the five official models, each in both modes: ten episodes; writes gate/models/
+</code></pre>
 <p>The models run in the fixed harnesses of <code>configs/official/</code>: GPT-6.2 Astra, GPT-6 Astra and GPT-6 Luna in Codex
-   CLI 0.174.0, Claude Opus 5.5 and Claude Sonnet 5.5 in Claude Code 2.1.337, all at high reasoning effort, 90 minutes
-   per episode, with your accounts from step 2. All ten runs are required, whatever their scores: they show how hard
-   the task is. Runs already in <code>gate/models/</code> are skipped, so you can stop and resume (<code>--only gpt-6-luna</code> runs one
-   model, <code>--rerun</code> runs it again). The videos and the agents' logs go to <code>media/models/</code>.</p>
-<ol>
-<li><strong>Check it yourself.</strong> Commit the task folders, then review them exactly as we will:</li>
-</ol>
-<p><code>bash
-   git add tasks/&lt;name&gt;-standard tasks/&lt;name&gt;-privileged
-   git commit -m "Add task: &lt;Title&gt;"
-   robodiy review $T     # must end with: evidence: ok</code></p>
-<p><code>media/</code> stays out of git (the videos go to Hugging Face). If you change anything in the task after the gate or the
-   runs, run <code>robodiy check</code> and <code>robodiy eval --rerun</code> again: the review checks in git that the evidence is of the
-   files you hand in.</p>
-<ol>
-<li><strong>Open the pull requests.</strong></li>
-</ol>
-<p><code>bash
-   robodiy media upload $T          # opens the pull request with the videos on Hugging Face and prints its link
-   git push origin task/&lt;name&gt;      # then open the pull request on GitHub</code></p>
-<p>On GitHub, open a pull request from <code>task/&lt;name&gt;</code> with only your two task folders. The template asks for what
-   <code>robodiy review</code> printed and the media link. Leave <code>tasks/README.md</code> alone: we update the list of tasks
-   and contributors when we merge.</p>
-<ol>
-<li><strong>Review.</strong> We check the evidence (<code>robodiy review</code>), read the scene, the verifier and the
-   instruction, watch the videos (<a href="https://github.com/RoboDIY-Exam/RoboDIY-Exam/blob/main/docs/review.md">docs/review.md</a>), and run your reference once on a scene of our own.
-   If it succeeds, we merge the task and the media, and the task appears on the website with your name. Otherwise we
-   tell you how the episode failed, and you fix the task and run steps 5 to 7 again.</li>
+CLI 0.174.0, Claude Opus 5.5 and Claude Sonnet 5.5 in Claude Code 2.1.337, all at high reasoning effort, 90 minutes
+per episode, with your accounts from step 2. These runs are optional: the maintainers run the official models on
+every merged task. If you run them, they show how hard the task is, whatever their scores. Runs already in
+<code>gate/models/</code> are skipped, so you can stop and resume (<code>--only gpt-6-luna</code> runs one model, <code>--rerun</code> runs it
+again). The videos and the agents&#39; logs go to <code>media/models/</code>.</p>
+</li>
+<li><p><strong>Check it yourself.</strong> Commit the task folders, then review them exactly as we will:</p>
+<pre><code class="language-bash">git add tasks/&lt;name&gt;-standard tasks/&lt;name&gt;-privileged
+git commit -m &quot;Add task: &lt;Title&gt;&quot;
+robodiy review $T     # must end with: evidence: ok
+</code></pre>
+<p><code>media/</code> and <code>private/</code> stay out of git (the videos go to Hugging Face, the private part to the maintainers). If you
+change anything in the task or its private part after the gate, run <code>robodiy check</code> again (and <code>robodiy eval --rerun</code>
+if you ran the models): the review checks in git that the evidence is of the files you hand in, and that the private
+part is the one the gate used.</p>
+</li>
+<li><p><strong>Open the pull requests, then send the private part.</strong></p>
+<pre><code class="language-bash">robodiy media upload $T          # opens the pull request with the videos on Hugging Face and prints its link
+git push origin task/&lt;name&gt;      # then open the pull request on GitHub
+robodiy pack $T --pr &lt;number&gt;    # private/&lt;name&gt;-reference.zip: the reference, the controls, the gate&#39;s episodes
+</code></pre>
+<p>On GitHub, open a pull request from <code>task/&lt;name&gt;</code> with only your two task folders (with <code>gate/report.json</code>). The
+template asks for what <code>robodiy review</code> printed, the media link and the date you sent the package. Leave
+<code>tasks/README.md</code> alone: we update the list of tasks and contributors when we merge.</p>
+<p>Then email <code>private/&lt;name&gt;-reference.zip</code> to <strong><a href="mailto:yunbeizhang.ml@gmail.com">yunbeizhang.ml@gmail.com</a></strong> with the subject
+<code>&lt;name&gt; PR #&lt;number&gt;</code> (<code>robodiy pack</code> prints the exact line). Do not attach it to the pull request, commit it or
+post it anywhere else: it is the exam&#39;s answer.</p>
+</li>
+<li><p><strong>Review.</strong> We put your package in our private store and check the evidence with it (<code>robodiy review</code>: the package
+must be the one your gate used), read the scene, the verifier and the instruction, watch the video
+(<a href="docs/review.md">docs/review.md</a>), and run your reference once on a scene of our own. If it succeeds, we merge the
+task and the media, and the task appears on the website with your name. Otherwise we tell you how the episode
+failed (never the scene&#39;s values), and you fix the task, run steps 5 to 8 again and send the new package.</p>
+</li>
 </ol>
 <p>How long things take on one NVIDIA A10: an episode of the reference about 5 minutes once its tools are printed;
 printing a complex design 5 to 15 minutes the first time (prints are then cached on your machine); <code>record</code> about 25
@@ -162,15 +170,18 @@ minutes; the gate about 20 minutes; <code>eval</code> several hours (ten episode
 the long ones detached and check the log. Ctrl-C stops a command; it does not go on to the next step.</p>
 <h2>Rules</h2>
 <ul>
-<li>One task per pull request. A pull request that changes <code>platform/</code>, <code>robodiy/</code>, <code>templates/</code>, <code>configs/</code> or <code>docs/</code> is a
-  platform change: open an issue first and keep it separate from tasks.</li>
+<li>A pull request holds one task or several (each its own two folders with its own <code>gate/report.json</code>, and its own
+package; run <code>robodiy review</code> on each). A pull request that changes <code>platform/</code>, <code>robodiy/</code>, <code>templates/</code>, <code>configs/</code> or <code>docs/</code> is a platform
+change: open an issue first and keep it separate from tasks.</li>
 <li>Do not edit platform files or derived files (the whole privileged folder among them) by hand; <code>robodiy sync</code>
-  writes them and <code>robodiy lint</code> checks them.</li>
+writes them and <code>robodiy lint</code> checks them.</li>
 <li>Use only the assets in the platform image. A new asset is a platform change (with its licence).</li>
 <li>Nothing the agent sees may reveal the solution: no designs, no reference code, no hidden values, in the workspace
-  or in what the robot reports.</li>
+or in what the robot reports.</li>
+<li>Nothing public may reveal it either: no <code>solution/</code>, <code>controls/</code> or episode records in the task folder or anywhere
+in the pull request (<code>robodiy lint</code> refuses them), and the card does not describe the reference&#39;s steps.</li>
 <li>Your task is licensed under its <code>[metadata] license</code> (CC-BY-4.0 unless you choose otherwise); the code you add is
-  Apache-2.0 like the repository.</li>
+Apache-2.0 like the repository.</li>
 </ul>
 <h2>Credit</h2>
 <p>The authors in <code>task.toml</code> are credited on the website with the task. Contributors with enough accepted tasks are
