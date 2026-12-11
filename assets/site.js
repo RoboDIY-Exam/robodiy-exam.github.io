@@ -105,7 +105,7 @@
   function amount(n, noun) { return n + " " + noun + (n === 1 ? "" : "s"); }
 
   // Lead with one example per setting, then keep the source order for the full collection.
-  const examples = ["t1-b", "assemble-keyed-control-box", "t7-h", "t14-c", "s-battery", "replace-valve-cover-gasket"];
+  const examples = ["serve-pizza-under-warming-dome", "assemble-keyed-control-box", "ring-out-of-sink-drain", "uncap-the-sample-tube", "cpu-into-the-socket", "replace-valve-cover-gasket"];
   const lead = examples.map(id => D.tasks.find(task => task.id === id)).filter(Boolean);
   const catalogue = lead.concat(D.tasks.filter(task => !examples.includes(task.id) && task.catalog !== false));  // catalog: false = an old card a ported task replaces (kept for the pilot charts)
 
