@@ -7,40 +7,40 @@
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const EXAMPLES = {
     fixture: {
-      label: "Fixture changeover", diy: 3, task: "t13-h", src: "assets/videos-hd/t13-h.mp4", poster: "assets/posters/t13-h.jpg", dur: 183.7,
-      check: "Seven conditions on the recorded state, including the shim seated flat in its slot and the pin at 12.0 ± 0.3 mm.",
+      label: "Fixture changeover", diy: 3, task: "fixture-changeover-shim-and-pin", src: "assets/videos-hd/fixture-changeover-shim-and-pin.mp4", poster: "assets/posters/fixture-changeover-shim-and-pin.jpg", dur: 151.7,
+      check: "Five conditions on the recorded state, including the shim seated on the slot floor and the pin at 12.0 ± 0.3 mm.",
       chapters: [
-        [0, "try", "Stock gripper fails", "The stock fingers push the shim into its slot but cannot press it flat. It stays about 4 mm proud."],
-        [39.5, "diy", "Print a blade", "The reference solution designs a thin blade. The printer checks it and the tool changer mounts it."],
-        [56.5, "use", "Seat the shim", "The blade presses the shim flat against the slot floor."],
-        [68, "diy", "Print slim prongs", "Slim prongs that close around the dowel pin."],
-        [84.5, "use", "Insert the pin", "The prongs carry the pin into the counterbore. Its depth is hidden, so the pin first stands 30 mm proud."],
-        [132.5, "diy", "Print a height gauge", "A gauge with a 12 mm stop, for setting the pin by touch."],
-        [150, "use", "Set the height", "The gauge presses the pin down until it stands 12.0 mm above the boss."],
-        [175, "check", "Verify", "A program checks seven conditions on the recorded state. All pass."]
+        [0, "try", "Stock gripper fails", "The stock fingers stop on the boss above the dowel bore, and push the shim into its slot but leave it proud of the block."],
+        [36.3, "diy", "Print a blade", "The reference solution designs a thin blade. The printer checks it and the tool changer mounts it."],
+        [48.4, "use", "Seat the shim", "The blade pushes the shim past the spring pad down to the slot floor."],
+        [59.9, "diy", "Print slim prongs", "Slim prongs that close around the dowel pin."],
+        [71.5, "use", "Insert the pin", "The prongs first touch the counterbore's floor, whose depth is hidden, then start the pin in the bore."],
+        [106.6, "diy", "Print a setting gauge", "A gauge with a 12 mm stop, for setting the pin by touch."],
+        [119.4, "use", "Set the height", "The gauge presses the pin down until it stands 12.0 mm above the counterbore floor."],
+        [148, "check", "Verify", "A program checks five conditions on the recorded state. All pass."]
       ]
     },
     bearing: {
-      label: "Bearing press", diy: 2, task: "t15-c", src: "assets/videos-hd/t15-c.mp4", poster: "assets/posters/t15-c.jpg", dur: 147.1,
-      check: "Seven conditions on the recorded state, including the bearing seated on the bore shoulder and no damaging load on its inner ring.",
+      label: "Bearing press", diy: 2, task: "ball-bearing-press-fit", src: "assets/videos-hd/ball-bearing-press-fit.mp4", poster: "assets/posters/ball-bearing-press-fit.jpg", dur: 132.0,
+      check: "Five conditions on the recorded state, including the bearing seated on the bore shoulder and never more than 40 N on it near its axis.",
       chapters: [
-        [0, "try", "Stock gripper fails", "The closed fingers do not fit the 20 mm bore, and the bearing sits flush in its tray with no edge to grip."],
-        [28, "diy", "Print an expander", "The reference solution designs an expander that grips the bearing from inside. The tool changer mounts it."],
-        [46.5, "use", "Lift and place", "The expander lifts the bearing out of the tray and sets it on the housing bore."],
-        [97.5, "diy", "Print a press head", "A ring-shaped press head replaces the expander."],
-        [115, "use", "Press it in", "The press head drives the bearing down onto the bore shoulder."],
-        [138.5, "check", "Verify", "A program checks seven conditions on the recorded state, including that the bearing was not damaged. All pass."]
+        [0, "try", "Stock gripper fails", "Closed, the stock fingers do not fit the bearing's bore; opened, they land on the tray. The bearing sits flush, with no edge to grip."],
+        [24.8, "diy", "Print an expander", "The reference solution designs an expander that grips the bearing from inside. The tool changer mounts it."],
+        [38.4, "use", "Lift and place", "The expander lifts the bearing out of the tray and sets it level in the mouth of the housing bore."],
+        [88, "diy", "Print a press head", "A ring-shaped press head replaces the expander."],
+        [100.2, "use", "Press it in", "The press head pushes on the outer ring until the bearing seats on the bore shoulder."],
+        [128, "check", "Verify", "A program checks five conditions on the recorded state, including that the bearing was not damaged. All pass."]
       ]
     },
     drain: {
-      label: "Ring in the drain trap", diy: 1, task: "t7-h", src: "assets/videos-hd/t7-h.mp4", poster: "assets/posters/t7-h.jpg", dur: 116.6,
-      check: "Five conditions: the ring is in the dish and out of the drain, it is released and still, the dish has not moved, and the ring never fell.",
+      label: "Ring out of the drain", diy: 1, task: "ring-out-of-sink-drain", src: "assets/videos-hd/ring-out-of-sink-drain.mp4", poster: "assets/posters/ring-out-of-sink-drain.jpg", dur: 93.9,
+      check: "Six conditions: the ring is in the dish and out of the drain, nothing touches it and it is still, the dish has not moved, and the ring never fell.",
       chapters: [
-        [0, "diy", "Print a long hook", "The program asks for its printed hook at once: long and slim enough to pass the 38 mm drain."],
-        [17.5, "use", "Reach into the drain", "The hook goes down the drain and catches the ring in the trap, out of sight."],
-        [54, "use", "Lift the ring out", "The ring comes up the drain on the hook."],
-        [92, "use", "Drop it in the dish", "A tilt of the hook slides the ring into the ring dish."],
-        [109, "check", "Verify", "A program checks five conditions on the recorded state. All pass."]
+        [0, "diy", "Print a hook", "The program asks for its printed hook at once: a 3 mm shaft with a 30 mm arm, to reach along the drain's trap."],
+        [34.6, "use", "Reach into the drain", "The hook goes down the pipe until it touches the trap's floor. The depth is not reported."],
+        [41.7, "use", "Catch the ring", "The arm slides along the trap through the ring's hole. Lifted, the ring hangs on it."],
+        [60.9, "use", "Into the dish", "The hook carries the ring to the dish, lowers it onto the floor and draws back out of its hole."],
+        [89, "check", "Verify", "A program checks six conditions on the recorded state. All pass."]
       ]
     }
   };
