@@ -740,7 +740,7 @@ window.RD_DATA = {
       why: "The hand does not fit in the bowl's 190 mm opening, so the fingertips stop about 150 mm above the salad.",
       tools: "A long printed paddle that reaches the bottom of the bowl, then the stock fingers for the lid.",
       varies: "When the bowl is bumped, from which side and how far.", astra: null, luna: null },
-    { id: "salad-with-tofu-on-top", code: null, name: "Tofu salad", setting: "Kitchen", body: "One arm", changes: 2, diy: 2, dur: 340.9,
+    { id: "salad-with-tofu-on-top", code: null, name: "Tofu salad", setting: "Kitchen", body: "One arm", changes: 2, diy: 2, dur: 400.9,
       goal: "Stir the salad in the deep bowl until the tomato and the cucumber are well mixed, lay the block of silken tofu on top in one piece, then cover the bowl. Someone may bump the bowl while you work.",
       why: "The hand does not fit in the bowl's 190 mm opening, and the small stock pads crush the wet tofu before they can lift it.",
       tools: "A long printed paddle that stirs from above the rim, then long soft tongs that lower the tofu onto the salad and put the lid on.",
