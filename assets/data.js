@@ -659,7 +659,7 @@ window.RD_DATA = {
       why: "The olives lie 140 mm below a 40 mm neck, and slippery olives squirt out of tweezers.",
       tools: "Long, thin printed tongs, over several trips.",
       varies: "Neck diameter, olive size and friction.", runs: 10, astra: 8, luna: 2 },
-    { id: "olives-from-the-stoneware-jar", code: null, name: "Olives from the stoneware jar", setting: "Kitchen", body: "One arm", changes: 2, diy: 1, dur: 260.4,
+    { id: "olives-from-the-stoneware-jar", code: null, name: "Olives from the stoneware jar", setting: "Kitchen", body: "One arm", changes: 2, diy: 1, dur: 258.3,
       goal: "Get three olives out of the narrow-neck stoneware jar into the bowl, then close the jar again with its lid.",
       why: "The olives lie 14 to 16 cm down an opaque jar behind a neck about 40 mm wide: the fingers reach only 5 cm in, and thin tweezers let the slick olives squirt out.",
       tools: "Long, thin printed tongs whose blades open inside the neck, then the stock fingers to put the lid back.",
