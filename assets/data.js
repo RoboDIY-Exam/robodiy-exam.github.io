@@ -735,7 +735,7 @@ window.RD_DATA = {
       why: "The hand does not fit in the bowl's 190 mm opening, so the fingertips stop about 150 mm above the salad.",
       tools: "A long printed paddle that reaches the bottom of the bowl.",
       varies: "When the bowl is bumped, from which side and how far, the colour line's direction and the bowl's place.", astra: null, luna: null },
-    { id: "mix-and-cover-the-salad", code: null, name: "Mix and cover the salad", setting: "Kitchen", body: "One arm", changes: 2, diy: 1, dur: 205.7,
+    { id: "mix-and-cover-the-salad", code: null, name: "Mix and cover the salad", setting: "Kitchen", body: "One arm", changes: 2, diy: 1, dur: 205.8,
       goal: "Stir the salad in the deep bowl until the tomato and the cucumber are well mixed, without spilling any, then cover the bowl with its lid. Someone may bump the bowl while you work.",
       why: "The hand does not fit in the bowl's 190 mm opening, so the fingertips stop about 150 mm above the salad.",
       tools: "A long printed paddle that reaches the bottom of the bowl, then the stock fingers for the lid.",
