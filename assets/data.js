@@ -640,7 +640,7 @@ window.RD_DATA = {
       why: "The bearing lies flush in a tight tray pocket, so the fingers cannot reach its outer ring, and the closed fingers are too wide for its 20 mm bore.",
       tools: "Internal-grip prongs that lift the bearing by its bore, then a ring press head that pushes only on the outer ring.",
       varies: "Press-in force and seat depth.", astra: null, luna: null },
-    { id: "press-bearing-into-covered-housing", code: null, name: "Bearing housing service", setting: "Industrial", body: "One arm", changes: 6, diy: 4, dur: 505.3, long: true,
+    { id: "press-bearing-into-covered-housing", code: null, name: "Bearing housing service", setting: "Industrial", body: "One arm", changes: 6, diy: 4, dur: 515.5, long: true,
       goal: "Take the cover off the bearing housing, press the new bearing into the housing bore, then put the cover back and screw it down.",
       why: "The cover lies flush and is held by slotted screws, and the bearing lies flush in a tight pocket with a bore too small for the fingers.",
       tools: "A screwdriver bit, a vacuum cup, internal-grip prongs and a ring press head.",
