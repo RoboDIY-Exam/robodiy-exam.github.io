@@ -46,7 +46,7 @@ window.RD_DATA = {
       why: "The 1.5 mm plates lie flat and are wider than the fingers open, and the fingers hit the power supply and the contactor before the plug reaches its socket.",
       tools: "A vacuum cup for the plates and slim fingers for the connector, then the stock fingers again for the lid.",
       varies: "Where the paper labels sit on both plates, and which wall of the socket has the key rib.", astra: null, luna: null },
-    { id: "replace-the-blown-blade-fuse", code: null, name: "Replace the blown fuse", setting: "Electronics", body: "One arm", changes: 1, diy: 1, dur: 80.8,
+    { id: "replace-the-blown-blade-fuse", code: null, name: "Replace the blown fuse", setting: "Electronics", body: "One arm", changes: 1, diy: 1, dur: 84.7,
       goal: "Replace the blown fuse in the fuse box: pull it out, drop it in the scrap bin, and push a spare fuse of the same rating into its socket.",
       why: "The fuses stand 1.5 mm apart in a row and 4 mm apart end to end: the 9 mm stock fingertips cannot get a grip on any of them.",
       tools: "A printed fuse puller with thin TPU blades that slide into the 4 mm gaps at the two ends of the head; the same blades seat the spare.",
