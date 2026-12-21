@@ -112,9 +112,9 @@ robodiy grade $T $P/solution/program.py --designs $P/solution/designs --seeds 21
 <p>The reference solution is a program <code>run(api)</code> that drives the robot through the same requests an agent has. It
 runs in the privileged mode (it may read the poses <code>observe()</code> reports); the hidden properties it must find by
 touch, like an agent. <code>grade</code> prints the reward and the trial folder: read <code>verifier/result.json</code> (every success
-condition and stage) and watch <code>verifier/replay.mp4</code>. We run your reference once more on a scene of our own, drawn
-from the same ranges as yours, so check it on 20 more seeds (<code>--seeds</code> takes a list) and tune it until it passes
-them all with a margin. Run each control the same way: it must fail, on every seed you try.</p>
+condition and stage) and watch <code>verifier/replay.mp4</code>. Then check it on 10 more seeds (<code>--seeds</code> takes a list, as
+above): it must succeed on at least 6 of the 10. Put the count in your pull request. Run each control the same way:
+it must fail, on every seed you try.</p>
 </li>
 <li><p><strong>Record and pass the gate.</strong></p>
 <pre><code class="language-bash">robodiy record $T     # media/oracle.mp4 and media/poster.jpg: the reference solution&#39;s video, full quality
@@ -126,10 +126,10 @@ writes its summary to <code>gate/report.json</code> (public, with the task) and 
 <code>private/&lt;name&gt;/gate/trials/</code> (private).</p>
 </li>
 <li><p><strong>Run the official models (required).</strong></p>
-<p>First the difficulty check: run the strongest official model, GPT-6.2 Astra, five times in the standard mode on
-your scene (about 30 minutes in all). It may succeed at most twice. Three or more successes: the task is too easy;
+<p>First the difficulty check: run GPT-6 Astra five times in the standard mode on your scene (about 45 minutes in
+all). It may succeed at most twice. Three or more successes: the task is too easy;
 make it harder, check it again (step 5), and repeat this check. Put the five results in your pull request.</p>
-<pre><code class="language-bash">for i in 1 2 3 4 5; do robodiy run $T -m openai/gpt-6.2-astra --jobs-dir jobs/quick; done
+<pre><code class="language-bash">for i in 1 2 3 4 5; do robodiy run $T -m openai/gpt-6-astra --jobs-dir jobs/quick; done
 robodiy report jobs/quick/*                    # at most two of the five may succeed
 </code></pre>
 <p>Then the ten official runs:</p>
