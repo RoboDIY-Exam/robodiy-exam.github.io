@@ -9,53 +9,31 @@
   const video = t => "assets/videos/" + t.id + ".mp4";
   const poster = t => "assets/posters/" + t.id + ".jpg";
   const diyLabel = n => "DIY ×" + n;
-  const diyChip = n => `<span class="diy-chip">${diyLabel(n)}</span>`;
-  // the main evaluation (pilot): each task run several times per agent
-  const main = D.tasks.filter(t => t.astra !== null && !t.long);
-  // ---------- evaluation: grouped bars ----------
-  function groups(kind) {
-    const out = [];
-    if (kind === "diy") {
-      [1, 2, 3].forEach(n => {
-        const ts = main.filter(t => (n === 3 ? t.diy >= 3 : t.diy === n));
-        out.push({ n, label: diyLabel(n), sub: ts.length + (ts.length === 1 ? " task" : " tasks"), ts });
-      });
-    } else {
-      D.settings.forEach(s => {
-        const ts = main.filter(t => t.setting === s);
-        if (ts.length) out.push({ label: s, sub: ts.length + (ts.length === 1 ? " task" : " tasks"), ts });
-      });
-    }
-    out.forEach(g => {
-      g.runs = g.ts.reduce((a, t) => a + t.runs, 0);
-      D.agents.forEach(a => { g[a.id] = g.ts.reduce((s, t) => s + t[a.id], 0); });
-    });
-    return out;
-  }
-  function drawBars(host, kind) {
+  // ---------- evaluation: grouped bars from RD_DATA.eval, one bar per mode ----------
+  function drawBars(host, groups) {
     if (!host) return;
-    groups(kind).forEach(g => {
+    groups.forEach(g => {
       const grp = h("div", "grp");
-      grp.appendChild(h("div", "lab", `<b>${kind === "diy" ? diyChip(g.n) : g.label}</b><span>${g.sub}, ${g.runs} runs</span>`));
+      grp.appendChild(h("div", "lab", `<b>${g.chip ? `<span class="diy-chip">${g.chip}</span>` : g.name}</b><span>${g.sub}</span>`));
       const rows = h("div", "rows");
-      D.agents.forEach(a => {
-        const rate = 100 * g[a.id] / g.runs;
-        const row = h("div", "row", `<div class="track"><div class="fill ${a.id}"></div></div><span>${Math.round(rate)}%</span>`);
+      [["std", "standard mode"], ["priv", "privileged mode"]].forEach(([id, mode]) => {
+        if (!g[id]) return;
+        const [won, runs] = g[id], rate = 100 * won / runs;
+        const row = h("div", "row", `<div class="track"><div class="fill ${id}"></div></div><span>${Math.round(rate)}%</span>`);
         const fill = row.querySelector(".fill");
         fill.dataset.w = rate;
         if (reduce) fill.style.width = rate + "%";
-        const result = `${a.name}: ${g[a.id]} of ${g.runs} runs (${Math.round(rate)}%)`;
-        row.title = result;
+        row.title = `${g.chip || g.name}, ${mode}: ${won} of ${runs} runs (${Math.round(rate)}%)`;
         row.setAttribute("role", "img");
-        row.setAttribute("aria-label", result);
+        row.setAttribute("aria-label", row.title);
         rows.appendChild(row);
       });
       grp.appendChild(rows);
       host.appendChild(grp);
     });
   }
-  drawBars($("#bars-diy"), "diy");
-  drawBars($("#bars-setting"), "setting");
+  drawBars($("#bars-agent"), D.eval.agents);
+  drawBars($("#bars-diy"), D.eval.diy);
   // run a callback once, the first time an element is well inside the viewport
   function onView(node, fn, threshold) {
     if (!node) return;
@@ -107,7 +85,7 @@
   // Lead with one example per setting, then keep the source order for the full collection.
   const examples = ["service-the-control-panel", "make-the-breakfast-tray", "strip-the-pulley-shaft", "mount-the-slide-for-viewing", "get-the-ring-from-storage", "prepare-the-injection-tray"];
   const lead = examples.map(id => D.tasks.find(task => task.id === id)).filter(Boolean);
-  const catalogue = lead.concat(D.tasks.filter(task => !examples.includes(task.id) && task.catalog !== false));  // catalog: false = an old card a ported task replaces (kept for the pilot charts)
+  const catalogue = lead.concat(D.tasks.filter(task => !examples.includes(task.id) && task.catalog !== false));   // catalog: false = a submitted card that is not in the set
 
   const PREVIEW_RATE = 4;   // hover previews and the task dialog run at 4x: the recordings are minutes long
   function attachPreview(card, media, t) {

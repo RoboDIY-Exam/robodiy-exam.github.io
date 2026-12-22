@@ -127,8 +127,8 @@
 #eval :is(.result-summary,.grp) { border-color: var(--content-line); }
 #eval .model-astra strong { color: var(--accent); }
 #eval .model-luna strong { color: var(--second); }
-#eval .chart-key .astra, #eval .fill.astra { background: var(--accent); }
-#eval .chart-key .luna, #eval .fill.luna { background: var(--second); }
+#eval .chart-key .std, #eval .fill.std { background: var(--accent); }
+#eval .chart-key .priv, #eval .fill.priv { background: var(--second); }
 #eval .row .track { background: var(--surface-2); }
 #eval .row span { color: var(--ink); }
 
