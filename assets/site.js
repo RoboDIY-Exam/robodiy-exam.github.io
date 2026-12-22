@@ -105,7 +105,7 @@
   function amount(n, noun) { return n + " " + noun + (n === 1 ? "" : "s"); }
 
   // Lead with one example per setting, then keep the source order for the full collection.
-  const examples = ["serve-pizza-under-warming-dome", "assemble-keyed-control-box", "ring-out-of-sink-drain", "uncap-the-sample-tube", "cpu-into-the-socket", "replace-valve-cover-gasket"];
+  const examples = ["service-the-control-panel", "make-the-breakfast-tray", "strip-the-pulley-shaft", "mount-the-slide-for-viewing", "get-the-ring-from-storage", "prepare-the-injection-tray"];
   const lead = examples.map(id => D.tasks.find(task => task.id === id)).filter(Boolean);
   const catalogue = lead.concat(D.tasks.filter(task => !examples.includes(task.id) && task.catalog !== false));  // catalog: false = an old card a ported task replaces (kept for the pilot charts)
 
@@ -169,7 +169,7 @@
     const filtered = state.setting !== "All" || state.tools !== "Any";
     const matches = catalogue.filter(t =>
       (state.setting === "All" || t.setting === state.setting) &&
-      (state.tools === "Any" || (state.tools === "3" ? t.diy >= 3 : t.diy === Number(state.tools))));
+      (state.tools === "Any" || (state.tools === "5" ? t.diy >= 5 : t.diy === Number(state.tools))));
     const shown = filtered || state.expanded ? matches : matches.slice(0, pageSize);
     grid.querySelectorAll("video").forEach(v => v.pause());
     const cards = shown.map(card);

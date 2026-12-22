@@ -6,30 +6,33 @@
   if (!root) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const EXAMPLES = {
-    fixture: {
-      label: "Fixture changeover", diy: 3, task: "fixture-changeover-shim-and-pin", src: "assets/videos-hd/fixture-changeover-shim-and-pin.mp4", poster: "assets/posters/fixture-changeover-shim-and-pin.jpg", dur: 151.7,
-      check: "Five conditions on the recorded state, including the shim seated on the slot floor and the pin at 12.0 ± 0.3 mm.",
+    panel: {
+      label: "Control panel service", diy: 7, task: "service-the-control-panel", src: "assets/videos-hd/service-the-control-panel.mp4", poster: "assets/posters/service-the-control-panel.jpg", dur: 543.3,
+      check: "Eighteen conditions on the recorded state, including the right spare fuse, the address on the label, the controller started, both screws tight again and nothing pressed too hard.",
       chapters: [
-        [0, "try", "Stock gripper fails", "The stock fingers stop on the boss above the dowel bore, and push the shim into its slot but leave it proud of the block."],
-        [36.3, "diy", "Print a blade", "The reference solution designs a thin blade. The printer checks it and the tool changer mounts it."],
-        [48.4, "use", "Seat the shim", "The blade pushes the shim past the spring pad down to the slot floor."],
-        [59.9, "diy", "Print slim prongs", "Slim prongs that close around the dowel pin."],
-        [71.5, "use", "Insert the pin", "The prongs first touch the counterbore's floor, whose depth is hidden, then start the pin in the bore."],
-        [106.6, "diy", "Print a setting gauge", "A gauge with a 12 mm stop, for setting the pin by touch."],
-        [119.4, "use", "Set the height", "The gauge presses the pin down until it stands 12.0 mm above the counterbore floor."],
-        [148, "check", "Verify", "A program checks five conditions on the recorded state. All pass."]
+        [0, "try", "Stock gripper fails", "The lid lies flush in its rim. The stock fingers find nothing to grip."],
+        [9.1, "diy", "Print a driver bit", "A test stroke shows which way each of the two screws loosens: one is right-hand, the other left-hand."],
+        [103.7, "diy", "Print a vacuum cup", "On the paper label the cup does not seal. It tries the next spot, lifts the lid off and parks it."],
+        [140.7, "diy", "Print a fuse puller", "Thin blades go down the gaps at the ends of the scorched fuse and pull it out. The spare of the same rating goes in."],
+        [206.7, "diy", "Print a cell pick", "It pushes the old coin cell out of its holder and slides the new one in under the spring clip."],
+        [268.1, "diy", "Print a stylus", "It sets the address switches to the label on the lid."],
+        [316.1, "diy", "Print slim fingers", "They lower the connector into a narrow slot. It stops on a hidden key rib, so the robot turns it round and tries again."],
+        [366.7, "diy", "Print a long pin", "It finds the reset button at the bottom of a deep hole and holds it in for three seconds. The controller starts."],
+        [414.5, "use", "Close the unit", "Back to the vacuum cup and the driver bit: the lid goes on, and both screws are turned back to their seats."],
+        [539.8, "check", "Verify", "A program checks eighteen conditions on the recorded state. All pass."]
       ]
     },
-    bearing: {
-      label: "Bearing press", diy: 2, task: "ball-bearing-press-fit", src: "assets/videos-hd/ball-bearing-press-fit.mp4", poster: "assets/posters/ball-bearing-press-fit.jpg", dur: 132.0,
-      check: "Five conditions on the recorded state, including the bearing seated on the bore shoulder and never more than 40 N on it near its axis.",
+    fixture: {
+      label: "Fixture changeover", diy: 4, task: "fixture-changeover-with-clamp-bolt", src: "assets/videos-hd/fixture-changeover-with-clamp-bolt.mp4", poster: "assets/posters/fixture-changeover-with-clamp-bolt.jpg", dur: 262.7,
+      check: "Ten conditions on the recorded state, including the shim seated and clamped and the pin at 12.0 ± 0.3 mm.",
       chapters: [
-        [0, "try", "Stock gripper fails", "Closed, the stock fingers do not fit the bearing's bore; opened, they land on the tray. The bearing sits flush, with no edge to grip."],
-        [24.8, "diy", "Print an expander", "The reference solution designs an expander that grips the bearing from inside. The tool changer mounts it."],
-        [38.4, "use", "Lift and place", "The expander lifts the bearing out of the tray and sets it level in the mouth of the housing bore."],
-        [88, "diy", "Print a press head", "A ring-shaped press head replaces the expander."],
-        [100.2, "use", "Press it in", "The press head pushes on the outer ring until the bearing seats on the bore shoulder."],
-        [128, "check", "Verify", "A program checks five conditions on the recorded state, including that the bearing was not damaged. All pass."]
+        [0, "try", "Stock gripper fails", "The stock fingers do not reach the clamp bolt at the bottom of its pocket, and the shim stops on the locked pressure pad."],
+        [34, "diy", "Print a socket", "A test turn shows which way the hidden thread loosens. One full turn of the bolt frees the pad."],
+        [105, "diy", "Print a blade", "The blade pushes the shim past the spring pad down to the slot floor."],
+        [145, "use", "Close the clamp", "Back to the socket: the bolt returns to its seat, and the pad locks the shim."],
+        [190.4, "diy", "Print slim prongs", "The prongs first touch the counterbore's floor, whose depth is hidden, then start the pin in the bore."],
+        [236.4, "diy", "Print a setting gauge", "A gauge with a 12 mm stop presses the pin down until it stands 12.0 mm above the counterbore floor."],
+        [260.8, "check", "Verify", "A program checks ten conditions on the recorded state. All pass."]
       ]
     },
     drain: {
@@ -231,5 +234,5 @@
       syncPlayback();
     }).observe(root);
   }
-  load("fixture");
+  load("panel");
 })();
