@@ -7,15 +7,15 @@ window.RD_DATA = {
   ],
   eval: {   // successful runs, runs; the tasks all five agents have finished
     agents: [
-      {"name": "GPT-6.2 Astra", "sub": "Codex", "std": [14, 27], "priv": [21, 27]},
-      {"name": "Opus 5.5", "sub": "Claude Code", "std": [12, 27], "priv": [17, 27]},
-      {"name": "GPT-6 Astra", "sub": "Codex", "std": [10, 27], "priv": [21, 27]},
-      {"name": "Sonnet 5.5", "sub": "Claude Code", "std": [6, 27], "priv": [10, 27]},
-      {"name": "GPT-6 Luna", "sub": "Codex", "std": [2, 27], "priv": [7, 27]}
+      {"name": "GPT-6.2 Astra", "sub": "Codex", "std": [16, 29], "priv": [23, 29]},
+      {"name": "Opus 5.5", "sub": "Claude Code", "std": [13, 29], "priv": [17, 29]},
+      {"name": "GPT-6 Astra", "sub": "Codex", "std": [12, 29], "priv": [22, 29]},
+      {"name": "Sonnet 5.5", "sub": "Claude Code", "std": [6, 29], "priv": [10, 29]},
+      {"name": "GPT-6 Luna", "sub": "Codex", "std": [2, 29], "priv": [7, 29]}
     ],
     diy: [
-      {"chip": "DIY ×1", "sub": "20 tasks", "std": [36, 100], "priv": [59, 100]},
-      {"chip": "DIY ×2 to ×4", "sub": "7 tasks", "std": [8, 35], "priv": [17, 35]},
+      {"chip": "DIY ×1", "sub": "21 tasks", "std": [39, 105], "priv": [60, 105]},
+      {"chip": "DIY ×2 to ×4", "sub": "8 tasks", "std": [10, 40], "priv": [19, 40]},
       {"chip": "DIY ×5 to ×7", "sub": "10 long tasks, first tries", "std": [2, 30]}
     ]
   },
@@ -241,16 +241,16 @@ window.RD_DATA = {
       why: "The grooves are 6 mm wide with their floors 16–21 mm down under opaque paste: a 9 mm fingertip bridges the shoulders and never reaches a floor, each probe must stay under 12 N, and the porous plate cannot be held by suction.",
       tools: "A printed narrow probe feels each floor with a light touch to find the deep site; the robot then returns to its fingers, lifts the plate and lowers its two bores onto the assigned pins.",
       varies: "Which site is deepest (one is 1.5 mm or more below the rest), found only by touch, where the nest and the six fixtures stand, and how each fixture's pins are turned.", astra: null, luna: null },
-    { id: "keyed-cover-off-the-tank", catalog: false, code: null, name: "Keyed cover off the tank", setting: "Industrial", body: "One arm", changes: 1, diy: 1, dur: 64.7,
-      goal: "Take the square access cover off the parts-washer tank and lay it flat on the grey bench mat.",
-      why: "The cover sits flush in its rebate with no edge to pinch, every surface is flooded with solvent so no grip can carry its weight, and only one opposed pair of its four identical pockets is undercut.",
-      tools: "A printed key enters two opposed pockets with its jaws closed and opens them, so a boss slides out under each undercut lip; it lifts the cover on those two points and carries it level to the mat.",
-      varies: "Which pair of pockets is undercut and how deep, found only by touch, and where the tank and the mat stand and how the tank is turned.", astra: null, luna: null },
-    { id: "module-off-the-unbolted-base", catalog: false, code: null, name: "Plug-in module off its unbolted base", setting: "Industrial", body: "One arm", changes: 2, diy: 2, dur: 103.9,
+    { id: "keyed-cover-off-the-tank", code: null, name: "Keyed cover off the tank", setting: "Industrial", body: "One arm", changes: 1, diy: 1, dur: 66.8,
+      goal: "Take the wet access cover off the parts-washer tank and lay it flat on the grey bench mat.",
+      why: "The cover sits flush in its rebate and is too slippery to grip. A spring clip under a splash hood holds each corner and snaps back when it is let go, so all four must stay open while the cover comes up.",
+      tools: "One printed finger pair does both jobs: its outer pads push the four clips apart, while a shoe under each finger slips into a pocket and lifts the cover by an undercut lip.",
+      varies: "Which opposed pair of the four identical pockets is undercut, found only by touch, and where the tank and the mat stand and how the tank is turned.", astra: null, luna: null },
+    { id: "module-off-the-unbolted-base", code: null, name: "Plug-in module off its unbolted base", setting: "Industrial", body: "One arm", changes: 2, diy: 2, dur: 105.3,
       goal: "Lift the plug-in module off its socket base and stand it on the staging riser, without lifting the base off the bench.",
-      why: "The base is not bolted down and is lighter than the spring dogs that hold the module, so any pull on the module takes the base with it: one rigid hand has nowhere to put the reaction.",
-      tools: "A printed finger pair carries both halves of the force: a ridge bears up under the module's side rib and a foot presses down on the base's lug, so the reaction stays inside the tool; its reach is chosen after measuring the rib's height by touch.",
-      varies: "How high the module's side rib sits, found only by touch, how hard the dogs hold, and where the base and the riser stand and how the base is turned.", astra: null, luna: null },
+      why: "The base is loose, and it weighs less than the pull its spring detents need, so a pull on the module takes the base along. Two spring locks, one on each side, must also be pressed in before the module can come up.",
+      tools: "A printed finger pair carries both halves of the force: a crest lifts the module by its side rib while a shoe presses the base down, and two low bars push the lock buttons in. A first pair measures how high the rib sits; the second is printed to fit.",
+      varies: "How high the module's side ribs sit, found only by touch, how hard the detents hold, and where the base and the riser stand and how the base is turned.", astra: null, luna: null },
     { id: "transfer-respiratory-y-connector", catalog: false, code: null, name: "Transfer the respiratory Y connector", setting: "Hospital", body: "One arm", changes: 1, diy: 1, dur: 80.8,
       goal: "Move the Y connector from its three supports to the empty cradle without tipping it.",
       why: "The 12 mm stem sits in a 17 mm channel, 2.5 mm clear a side, so the fingers meet the channel walls before they reach it; the round branches roll if the connector is lifted at one point.",
