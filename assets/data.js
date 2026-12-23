@@ -7,14 +7,14 @@ window.RD_DATA = {
   ],
   eval: {   // successful runs, runs; the tasks all five agents have finished
     agents: [
-      {"name": "GPT-6.2 Astra", "sub": "Codex", "std": [14, 25], "priv": [20, 25]},
-      {"name": "Opus 5.5", "sub": "Claude Code", "std": [10, 25], "priv": [16, 25]},
-      {"name": "GPT-6 Astra", "sub": "Codex", "std": [8, 25], "priv": [20, 25]},
-      {"name": "Sonnet 5.5", "sub": "Claude Code", "std": [4, 25], "priv": [9, 25]},
-      {"name": "GPT-6 Luna", "sub": "Codex", "std": [2, 25], "priv": [7, 25]}
+      {"name": "GPT-6.2 Astra", "sub": "Codex", "std": [14, 27], "priv": [21, 27]},
+      {"name": "Opus 5.5", "sub": "Claude Code", "std": [12, 27], "priv": [17, 27]},
+      {"name": "GPT-6 Astra", "sub": "Codex", "std": [10, 27], "priv": [21, 27]},
+      {"name": "Sonnet 5.5", "sub": "Claude Code", "std": [6, 27], "priv": [10, 27]},
+      {"name": "GPT-6 Luna", "sub": "Codex", "std": [2, 27], "priv": [7, 27]}
     ],
     diy: [
-      {"chip": "DIY ×1", "sub": "18 tasks", "std": [30, 90], "priv": [55, 90]},
+      {"chip": "DIY ×1", "sub": "20 tasks", "std": [36, 100], "priv": [59, 100]},
       {"chip": "DIY ×2 to ×4", "sub": "7 tasks", "std": [8, 35], "priv": [17, 35]},
       {"chip": "DIY ×5 to ×7", "sub": "10 long tasks, first tries", "std": [2, 30]}
     ]
