@@ -76,7 +76,7 @@
       </li>
       <li class="step">
         <svg viewBox="0 0 120 96" aria-hidden="true"><path class="d" pathLength="1" d="M20 84h80"/><path class="d c" pathLength="1" d="M34 76h52M34 68h52M34 60h52M40 52h40M46 44h28"/><path class="d" pathLength="1" d="M60 6v22l-6 8h12l-6-8"/></svg>
-        <span class="n">Print</span><h3>The tool is printed and mounted</h3><p>The printer rejects parts that cannot be made and builds the rest with real mass and friction. A task can need <span class="nw"><span class="diy-chip">DIY ×1</span> to <span class="diy-chip">DIY ×7</span>.</span></p>
+        <span class="n">Print</span><h3>The tool is printed and mounted</h3><p>The printer rejects parts that cannot be made and builds the rest with real mass and friction. A task can need <span class="nw"><span class="diy-chip">DIY ×1</span> to <span class="diy-chip">DIY ×8</span>.</span></p>
       </li>
       <li class="step">
         <svg viewBox="0 0 120 96" aria-hidden="true"><circle class="d" pathLength="1" cx="60" cy="46" r="30"/><path class="d c" pathLength="1" d="M46 47l10 10 19-22"/><path class="d" pathLength="1" d="M20 88h6M34 88h6M48 88h6M62 88h6M76 88h6" opacity=".7"/></svg>
@@ -178,15 +178,15 @@
   <div class="wrap">
     <header class="research-head">
       <h2 id="t-eval">Evaluation</h2>
-      <p>Five coding agents take the same exam: same robot, same printer, one try per task and mode. <strong>With only cameras and touch, the best one solves 56%.</strong></p>
+      <p>Five coding agents take the same exam: same robot, same printer, one try per task and mode. <strong>With only cameras and touch, the best one solves 53%.</strong></p>
     </header>
     <div class="result-summary">
-      <div class="model-result model-astra"><h3>GPT-6.2 Astra</h3><strong>56<span>%</span></strong><small>best of the five agents</small></div>
+      <div class="model-result model-astra"><h3>GPT-6.2 Astra</h3><strong>53<span>%</span></strong><small>best of the five agents</small></div>
       <div class="model-result model-luna"><h3>All five agents</h3><strong>32<span>%</span></strong><small>on average</small></div>
       <div class="result-finding">
         <h3>Exact positions make a big difference.</h3>
-        <p>In the standard mode 32% of all runs succeed. In the privileged mode, where the agent is also told where everything is, 54% do.</p>
-        <p>At <span class="nw"><span class="diy-chip">DIY ×5</span> to <span class="diy-chip">DIY ×7</span></span>, only 3 of 20 runs succeed in the standard mode.</p>
+        <p>In the standard mode 32% of all runs succeed. In the privileged mode, where the agent is also told where everything is, 52% do.</p>
+        <p>Of ten long tasks, at <span class="nw"><span class="diy-chip">DIY ×5</span> to <span class="diy-chip">DIY ×7</span></span>, GPT-6.2 Astra solved 5, Opus 5.5 solved 3 and Sonnet 5.5 solved none in the standard mode.</p>
       </div>
     </div>
     <div class="chart-key" aria-label="Chart legend"><span><i class="std"></i>Standard mode</span><span><i class="priv"></i>Privileged mode</span></div>
@@ -194,7 +194,7 @@
       <figure><figcaption>Success by agent</figcaption><div class="bars" id="bars-agent"></div></figure>
       <figure><figcaption>Success by DIY count</figcaption><div class="bars" id="bars-diy"></div></figure>
     </div>
-    <p class="eval-note">Results so far, on the 32 tasks that all five agents have finished; the evaluation continues. The ten long tasks are not in these averages yet, because only Opus 5.5 and Sonnet 5.5 have run them so far. Tasks are chosen to be hard for the two GPT Astra models, which lowers their numbers against the others.</p>
+    <p class="eval-note">Results so far, on the 38 tasks that all five agents have finished; the evaluation continues. The long tasks are not in these averages yet, because not all agents have run them. Tasks are chosen to be hard for the two GPT Astra models, which lowers their numbers against the others.</p>
   </div>
 </section>
 
