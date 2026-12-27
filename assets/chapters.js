@@ -35,15 +35,16 @@
         [260.8, "check", "Verify", "A program checks ten conditions on the recorded state. All pass."]
       ]
     },
-    drain: {
-      label: "Ring out of the drain", diy: 1, task: "ring-out-of-sink-drain", src: "assets/videos-hd/ring-out-of-sink-drain.mp4", poster: "assets/posters/ring-out-of-sink-drain.jpg", dur: 93.9,
-      check: "Six conditions: the ring is in the dish and out of the drain, nothing touches it and it is still, the dish has not moved, and the ring never fell.",
+    oven: {
+      label: "Muffin tray from the oven", diy: 1, task: "muffin-tray-from-the-oven", src: "assets/videos-hd/muffin-tray-from-the-oven.mp4", poster: "assets/posters/muffin-tray-from-the-oven.jpg", dur: 134.2,
+      check: "Six conditions: the tray lies on the open door, the robot's own hand never touched it, its rim is not bent, it is released and still, and nothing fell.",
       chapters: [
-        [0, "diy", "Print a hook", "The program asks for its printed hook at once: a 3 mm shaft with a 30 mm arm, to reach along the drain's trap."],
-        [34.6, "use", "Reach into the drain", "The hook goes down the pipe until it touches the trap's floor. The depth is not reported."],
-        [41.7, "use", "Catch the ring", "The arm slides along the trap through the ring's hole. Lifted, the ring hangs on it."],
-        [60.9, "use", "Into the dish", "The hook carries the ring to the dish, lowers it onto the floor and draws back out of its hole."],
-        [89, "check", "Verify", "A program checks six conditions on the recorded state. All pass."]
+        [0, "diy", "Print a hook", "The oven is too low for the hand, and the tray is too hot to touch. The program asks for a long hook at once."],
+        [19.3, "use", "Reach into the oven", "The hook's arm goes in over the tray until its prong is above the slot in the tray's front margin."],
+        [36, "use", "Into the slot", "The prong goes down through the slot. How deep the tray sits is not reported."],
+        [40, "use", "Pull it out", "Baked-on grease holds the tray, and too hard a pull bends its rim. The hook pulls a little at a time and watches the force."],
+        [119.3, "use", "Let go", "The tray lies on the open door. The prong comes up out of the slot and the hook draws back."],
+        [129.5, "check", "Verify", "A program checks six conditions on the recorded state. All pass."]
       ]
     }
   };
