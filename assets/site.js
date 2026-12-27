@@ -83,7 +83,7 @@
   function amount(n, noun) { return n + " " + noun + (n === 1 ? "" : "s"); }
 
   // Lead with one example per setting, then keep the source order for the full collection.
-  const examples = ["service-the-control-panel", "make-the-breakfast-tray", "strip-the-pulley-shaft", "mount-the-slide-for-viewing", "get-the-ring-from-storage", "prepare-the-injection-tray"];
+  const examples = ["service-the-control-panel", "make-the-breakfast-tray", "change-the-milling-collet", "mount-the-slide-for-viewing", "get-the-ring-from-storage", "prepare-the-injection-tray"];
   const lead = examples.map(id => D.tasks.find(task => task.id === id)).filter(Boolean);
   const catalogue = lead.concat(D.tasks.filter(task => !examples.includes(task.id) && task.catalog !== false));   // catalog: false = a submitted card that is not in the set
 
