@@ -23,16 +23,16 @@
       ]
     },
     fixture: {
-      label: "Fixture changeover", diy: 4, task: "fixture-changeover-with-clamp-bolt", src: "assets/videos-hd/fixture-changeover-with-clamp-bolt.mp4", poster: "assets/posters/fixture-changeover-with-clamp-bolt.jpg", dur: 262.7,
-      check: "Ten conditions on the recorded state, including the shim seated and clamped and the pin at 12.0 ± 0.3 mm.",
+      label: "Fixture changeover", diy: 4, task: "fixture-changeover-with-clamp-bolt", src: "assets/videos-hd/fixture-changeover-with-clamp-bolt.mp4", poster: "assets/posters/fixture-changeover-with-clamp-bolt.jpg", dur: 311.1,
+      check: "Thirteen conditions on the recorded state, including the shim seated and clamped, the pin at 12.0 ± 0.3 mm, and no part crushed, folded or scored.",
       chapters: [
-        [0, "try", "Stock gripper fails", "The stock fingers do not reach the clamp bolt at the bottom of its pocket, and the shim stops on the locked pressure pad."],
-        [34, "diy", "Print a socket", "A test turn shows which way the hidden thread loosens. One full turn of the bolt frees the pad."],
-        [105, "diy", "Print a blade", "The blade pushes the shim past the spring pad down to the slot floor."],
-        [145, "use", "Close the clamp", "Back to the socket: the bolt returns to its seat, and the pad locks the shim."],
-        [190.4, "diy", "Print slim prongs", "The prongs first touch the counterbore's floor, whose depth is hidden, then start the pin in the bore."],
-        [236.4, "diy", "Print a setting gauge", "A gauge with a 12 mm stop presses the pin down until it stands 12.0 mm above the counterbore floor."],
-        [260.8, "check", "Verify", "A program checks ten conditions on the recorded state. All pass."]
+        [0, "try", "Stock gripper fails", "The stock fingers do not reach the clamp bolt at the bottom of its pocket. They feel where the brass key in the slot stands, but the shim stops on the locked pressure pad."],
+        [46.2, "diy", "Print a socket", "A test turn shows which way the hidden thread loosens. One full turn of the bolt frees the pad."],
+        [111.2, "diy", "Print a blade", "The blade pushes the shim past the spring pad down to the slot floor, with its notch right over the thin brass key."],
+        [151.4, "use", "Close the clamp", "Back to the socket: the bolt returns to its seat, and the pad locks the shim."],
+        [195.4, "diy", "Print slim prongs", "The prongs first touch the counterbore's floor, whose depth is hidden, then start the pin in the bore."],
+        [243.4, "diy", "Print a setting gauge", "A gauge with a 12 mm stop presses the pin down until it stands 12.0 mm above the counterbore floor."],
+        [309.1, "check", "Verify", "A program checks thirteen conditions on the recorded state. All pass."]
       ]
     },
     oven: {
