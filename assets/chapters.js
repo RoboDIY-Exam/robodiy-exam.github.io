@@ -7,19 +7,19 @@
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const EXAMPLES = {
     panel: {
-      label: "Control panel service", diy: 7, task: "service-the-control-panel", src: "assets/videos-hd/service-the-control-panel.mp4", poster: "assets/posters/service-the-control-panel.jpg", dur: 543.3,
-      check: "Eighteen conditions on the recorded state, including the right spare fuse, the address on the label, the controller started, both screws tight again and nothing pressed too hard.",
+      label: "Control panel service", diy: 7, task: "service-the-control-panel", src: "assets/videos-hd/service-the-control-panel.mp4", poster: "assets/posters/service-the-control-panel.jpg", dur: 710.4,
+      check: "Twenty-three conditions on the recorded state, including the right spare fuse, the address on the label, the controller started, both screws tight again and nothing cracked, bent or snapped.",
       chapters: [
         [0, "try", "Stock gripper fails", "The lid lies flush in its rim. The stock fingers find nothing to grip."],
         [9.1, "diy", "Print a driver bit", "A test stroke shows which way each of the two screws loosens: one is right-hand, the other left-hand."],
-        [103.7, "diy", "Print a vacuum cup", "On the paper label the cup does not seal. It tries the next spot, lifts the lid off and parks it."],
-        [140.7, "diy", "Print a fuse puller", "Thin blades go down the gaps at the ends of the scorched fuse and pull it out. The spare of the same rating goes in."],
-        [206.7, "diy", "Print a cell pick", "It pushes the old coin cell out of its holder and slides the new one in under the spring clip."],
-        [268.1, "diy", "Print a stylus", "It sets the address switches to the label on the lid."],
-        [316.1, "diy", "Print slim fingers", "They lower the connector into a narrow slot. It stops on a hidden key rib, so the robot turns it round and tries again."],
-        [366.7, "diy", "Print a long pin", "It finds the reset button at the bottom of a deep hole and holds it in for three seconds. The controller starts."],
-        [414.5, "use", "Close the unit", "Back to the vacuum cup and the driver bit: the lid goes on, and both screws are turned back to their seats."],
-        [539.8, "check", "Verify", "A program checks eighteen conditions on the recorded state. All pass."]
+        [189.7, "diy", "Print a vacuum cup", "On the paper label the cup does not seal. It tries the next spot, lifts the lid off and parks it."],
+        [225.9, "diy", "Print a fuse puller", "Thin blades go down the gaps at the ends of the scorched fuse and pull it out. The spare of the same rating goes in."],
+        [287.7, "diy", "Print a cell pick", "It pushes the old coin cell out of its holder and slides the new one in under the spring clip."],
+        [391.2, "diy", "Print a stylus", "It sets the address switches to the label on the lid."],
+        [436.1, "diy", "Print slim fingers", "They lower the connector into a narrow slot. It stops on a hidden key rib, so the robot turns it round and tries again."],
+        [488.3, "diy", "Print a long pin", "Light touches show which of three deep wells hides the reset button. The pin holds it in for three seconds, and the controller starts."],
+        [589.1, "use", "Close the unit", "Back to the vacuum cup and the driver bit: the lid goes on, and both screws are turned back to their seats."],
+        [706.9, "check", "Verify", "A program checks twenty-three conditions on the recorded state. All pass."]
       ]
     },
     fixture: {
