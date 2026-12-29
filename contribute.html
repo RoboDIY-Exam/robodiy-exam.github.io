@@ -126,6 +126,8 @@ writes its summary to <code>gate/report.json</code> (public, with the task) and 
 <code>private/&lt;name&gt;/gate/trials/</code> (private).</p>
 </li>
 <li><p><strong>Run the official models (required).</strong></p>
+<p>Before every round of runs, get the newest code: <code>git pull</code> (in a fork: from this repository's
+<code>main</code>), then <code>robodiy sync $T</code>. Runs of an old platform or an old version of the task do not count.</p>
 <p>First the difficulty check, with the two strongest models of the benchmark: run GPT-6.2 Astra and Claude Opus 5.5
 five times each, in the standard mode, on your scene and on the current platform. <strong>Each of them may succeed at
 most twice in its five runs.</strong> Three or more successes of one of them: the task is too easy; make it harder, check
