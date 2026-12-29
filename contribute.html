@@ -126,11 +126,16 @@ writes its summary to <code>gate/report.json</code> (public, with the task) and 
 <code>private/&lt;name&gt;/gate/trials/</code> (private).</p>
 </li>
 <li><p><strong>Run the official models (required).</strong></p>
-<p>First the difficulty check: run GPT-6 Astra five times in the standard mode on your scene (about 45 minutes in
-all). It may succeed at most twice. Three or more successes: the task is too easy;
-make it harder, check it again (step 5), and repeat this check. Put the five results in your pull request.</p>
-<pre><code class="language-bash">for i in 1 2 3 4 5; do robodiy run $T -m openai/gpt-6-astra --jobs-dir jobs/quick; done
-robodiy report jobs/quick/*                    # at most two of the five may succeed
+<p>First the difficulty check, with the two strongest models of the benchmark: run GPT-6.2 Astra and Claude Opus 5.5
+five times each, in the standard mode, on your scene and on the current platform. <strong>Each of them may succeed at
+most twice in its five runs.</strong> Three or more successes of one of them: the task is too easy; make it harder, check
+it again (step 5), and repeat this check. Put all ten results in your pull request, also the ones that you do not like;
+only a run that the platform broke may be repeated. If a model never succeeds, add two or three lines on where it fails
+and why that is fair.</p>
+<pre><code class="language-bash">for m in openai/gpt-6.2-astra anthropic/claude-opus-5-5; do
+  for i in 1 2 3 4 5; do robodiy run $T -m $m --jobs-dir jobs/quick; done
+done
+robodiy report jobs/quick/*                    # at most two successes in five, for each model
 </code></pre>
 <p>Then the ten official runs:</p>
 <pre><code class="language-bash">robodiy eval $T       # the five official models, each in both modes: ten episodes; writes gate/models/
