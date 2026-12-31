@@ -231,7 +231,7 @@ window.RD_DATA = {
       why: "The staple's two feet curl in under spring-backed pads and backstops block a full-width grip: the fingers hit the cartridge and a pad at 70–95 N and the wire does not move.",
       tools: "A printed saddle with two contacts spaced at the staple's legs, passing beside the backstops to slide both feet out from under the pads before lifting.",
       varies: "Which of two places the collection tray is in, found by looking, where the pad stands and how it is turned, and how stiff the wire is.", astra: null, luna: null },
-    { id: "secure-the-wheelchair-cable-adjuster", catalog: false, code: null, name: "Secure the wheelchair cable adjuster", setting: "Hospital", body: "One arm", changes: 1, diy: 1, dur: 89.5,
+    { id: "secure-the-wheelchair-cable-adjuster", code: null, name: "Secure the wheelchair cable adjuster", setting: "Hospital", body: "One arm", changes: 1, diy: 1, dur: 88.5,
       goal: "Tighten the upper jam nut without changing the cable adjustment below it.",
       why: "The barrel under the nut may not turn more than 5°: the fingers touch it as they grip the nut and turn it out of adjustment, and an oversized socket just slips round the flats.",
       tools: "A printed socket that drives only the upper nut's flats and leaves the barrel free, so the nut tightens and the setting stays; it backs off on the side the holder's release handle leaves clear.",
