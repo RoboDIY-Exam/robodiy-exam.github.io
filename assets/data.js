@@ -341,5 +341,10 @@ window.RD_DATA = {
       why: "The weak socket differs from the others by a small pull only. A terminal comes out only while a tiny spring is pressed down through a slit and the other arm pulls at the back.",
       tools: "A carrier for the test blade, a thin hook for the spring and small jaws for the terminal.",
       varies: "Which socket is weak, how hard the springs hold, how deep each terminal sits, and the places of the plug, the spare and the tray.", astra: null, luna: null },
+    { id: "set-the-dip-switches", code: null, name: "Commission a stepper drive", setting: "Electronics", body: "One arm", changes: 2, diy: 2, dur: 195.2,
+      goal: "Open the drive's sliding guard, set its six small switches to the pattern on the label, park the guard and pass a test in which two pins of the header are pressed at the same time.",
+      why: "The guard's catch works to the left or to the right and tears if it is pulled the wrong way. One switch looks set but its worn catch still hangs on a shelf, and in the header only one of three caps in each row makes contact while the others bend.",
+      tools: "A thin stylus for the catch and the switches, and a pair of test fingers with the right distance and angle.",
+      varies: "The side of the catch and its stroke, the switch that is worn, which two caps work and how deep, how much each part can take, the switches' starting positions, and where the drive lies.", astra: null, luna: null },
   ]
 };
