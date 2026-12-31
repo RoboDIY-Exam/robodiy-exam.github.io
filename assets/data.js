@@ -336,5 +336,10 @@ window.RD_DATA = {
       why: "The balance shows only when the head is let go, so one arm has to be ready to catch it. The weights sit on small shafts whose sleeves tear easily, and the head must never drop onto its stops.",
       tools: "A cradle for the head and a square key for the two shafts.",
       varies: "How heavy the new adapter is and where its weight lies, how deep each shaft's socket is, and which way each weight moves.", astra: null, luna: null },
+    { id: "replace-the-weak-terminal", code: null, name: "Replace a weak terminal", setting: "Electronics", body: "Two arms", changes: 4, diy: 3, dur: 351.5,
+      goal: "Pull a test blade out of the four sockets of a plug to find the one that holds too weakly, take that terminal out, put the spare in, lock the plug and test again.",
+      why: "The weak socket differs from the others by a small pull only. A terminal comes out only while a tiny spring is pressed down through a slit and the other arm pulls at the back.",
+      tools: "A carrier for the test blade, a thin hook for the spring and small jaws for the terminal.",
+      varies: "Which socket is weak, how hard the springs hold, how deep each terminal sits, and the places of the plug, the spare and the tray.", astra: null, luna: null },
   ]
 };
