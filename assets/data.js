@@ -346,5 +346,10 @@ window.RD_DATA = {
       why: "The guard's catch works to the left or to the right and tears if it is pulled the wrong way. One switch looks set but its worn catch still hangs on a shelf, and in the header only one of three caps in each row makes contact while the others bend.",
       tools: "A thin stylus for the catch and the switches, and a pair of test fingers with the right distance and angle.",
       varies: "The side of the catch and its stroke, the switch that is worn, which two caps work and how deep, how much each part can take, the switches' starting positions, and where the drive lies.", astra: null, luna: null },
+    { id: "form-the-resistor-leads", code: null, name: "Form the leads of two resistors", setting: "Electronics", body: "Two arms", changes: 2, diy: 2, dur: 187.3,
+      goal: "Bend the straight leads of two ceramic resistors, check each pair in its gauge, and seat both parts on their footprints with all four tips through the card.",
+      why: "The wire springs back by an unknown amount, so the bend has to go a little too far. The cement at each end of the body cracks from a very small moment, and an arm that only holds a lead can already break it.",
+      tools: "A pair of forming dies that carry the root of each lead, and slim jaws that move the bent part without touching the body.",
+      varies: "Springback of each lead, body length, hole spacing, and the places of the nests, the gauges and the card.", astra: null, luna: null },
   ]
 };
