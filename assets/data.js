@@ -426,5 +426,10 @@ window.RD_DATA = {
       why: "The tablet moves under the first pressure. If it is not in line with the opening, the edge chips it before the foil gives way.",
       tools: "A collar that moves the strip and the cups, and a hollow driver for the press.",
       varies: "Where each tablet rests, when the dome snaps, and how much load opens the foil.", astra: null, luna: null },
+    { id: "shell-and-sort-the-almonds", code: null, name: "Shell two almonds", setting: "Kitchen", body: "Two arms", changes: 2, diy: 2, dur: 284.7,
+      goal: "Crack two almonds in a screw press, take out both kernels whole, and sort kernels and shells.",
+      why: "The two nuts sit and break differently. The jaws can press against each other without a reading at the wrist, and the kernel marks before the shell opens.",
+      tools: "Shaped seats that hold a nut by its seam, and a key for the wheel of the press.",
+      varies: "Size, order and place of the nuts, and the strength of each shell.", astra: null, luna: null },
   ]
 };
