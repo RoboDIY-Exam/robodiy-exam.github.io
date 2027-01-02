@@ -431,5 +431,10 @@ window.RD_DATA = {
       why: "The two nuts sit and break differently. The jaws can press against each other without a reading at the wrist, and the kernel marks before the shell opens.",
       tools: "Shaped seats that hold a nut by its seam, and a key for the wheel of the press.",
       varies: "Size, order and place of the nuts, and the strength of each shell.", astra: null, luna: null },
+    { id: "mount-the-tensile-coupon", code: null, name: "Mount a tensile test coupon", setting: "Lab", body: "Two arms", changes: 2, diy: 2, dur: 297.0,
+      goal: "Clamp a flat metal coupon in a test frame, fit the clip gauge to it, and run a proof cycle without bending it.",
+      why: "The two wedges of the grip do not travel equally, so closing them bends the coupon. A knife of the gauge that slipped still gives a believable zero.",
+      tools: "Jaws for the tabs of the coupon and a spreader for the two clips of the gauge.",
+      varies: "Friction and play of the tabs, the lead of the wedges, and a second pad that takes load later.", astra: null, luna: null },
   ]
 };
