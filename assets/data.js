@@ -441,5 +441,10 @@ window.RD_DATA = {
       why: "Each paper liner peels on one side and tears on the other, and a base that has let go can still be caught at its foot. The rim and the handle lip bend when the pull starts at the wrong end.",
       tools: "An offset hook for the keeper and the handle, and soft tongs for the crowns.",
       varies: "Which way the keeper yields, the strong end of the handle, and for each muffin the play, the side that peels and the way its foot is caught.", astra: null, luna: null },
+    { id: "join-the-roller-chain", code: null, name: "Join a roller chain", setting: "Industrial", body: "Two arms", changes: 3, diy: 3, dur: 161.9,
+      goal: "Close an open roller chain with a two-pin link, seat its side plate, snap on the spring clip, and prove both joints under tension.",
+      why: "Slack lets the rollers swing out of line. The side plate chips its seat when it is pressed on one side only, and the clip creases when its neck is forced.",
+      tools: "A yoke that lines up the rollers, a saddle for the shelf with the pins, and soft forked jaws for the plate and the clip.",
+      varies: "The pull of the take-ups, the swing of the rollers, the fit of each bore, and where the folds of the clip stop.", astra: null, luna: null },
   ]
 };
