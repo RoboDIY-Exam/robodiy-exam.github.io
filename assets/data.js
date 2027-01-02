@@ -436,5 +436,10 @@ window.RD_DATA = {
       why: "The two wedges of the grip do not travel equally, so closing them bends the coupon. A knife of the gauge that slipped still gives a believable zero.",
       tools: "Jaws for the tabs of the coupon and a spreader for the two clips of the gauge.",
       varies: "Friction and play of the tabs, the lead of the wedges, and a second pad that takes load later.", astra: null, luna: null },
+    { id: "muffin-tray-from-the-oven", code: null, name: "Muffin tray from the oven", setting: "Kitchen", body: "One arm", changes: 2, diy: 2, dur: 536.1,
+      goal: "Park the spring keeper, draw the hot tray onto the open oven door, free six muffins from their wells, and stand them upright on the cooling rack.",
+      why: "Each paper liner peels on one side and tears on the other, and a base that has let go can still be caught at its foot. The rim and the handle lip bend when the pull starts at the wrong end.",
+      tools: "An offset hook for the keeper and the handle, and soft tongs for the crowns.",
+      varies: "Which way the keeper yields, the strong end of the handle, and for each muffin the play, the side that peels and the way its foot is caught.", astra: null, luna: null },
   ]
 };
