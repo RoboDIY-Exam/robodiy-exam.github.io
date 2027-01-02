@@ -446,5 +446,10 @@ window.RD_DATA = {
       why: "Slack lets the rollers swing out of line. The side plate chips its seat when it is pressed on one side only, and the clip creases when its neck is forced.",
       tools: "A yoke that lines up the rollers, a saddle for the shelf with the pins, and soft forked jaws for the plate and the clip.",
       varies: "The pull of the take-ups, the swing of the rollers, the fit of each bore, and where the folds of the clip stop.", astra: null, luna: null },
+    { id: "measure-the-rubber-hardness", code: null, name: "Measure the hardness of rubber", setting: "Lab", body: "One arm", changes: 9, diy: 2, dur: 238.4,
+      goal: "Measure two rubber pads on a hardness stand, check the instrument on a known block before and after, and set both result wheels.",
+      why: "The rocking head can show a believable value while only one shoe carries the load. The table shifts and the rubber settles during the reading, and every failed landing uses up a fresh spot.",
+      tools: "A fork whose tines match the latch of the table, and a bridge that presses the head down evenly.",
+      varies: "The spacing of the latch, the slope and shift of each pad, and how hard it is and how slowly it settles.", astra: null, luna: null },
   ]
 };
