@@ -421,5 +421,10 @@ window.RD_DATA = {
       why: "Sliding the wire into one window can pull the other tip out. The switch still clicks when one end does not follow, so a click alone proves nothing.",
       tools: "Lifting rails for the cap and a hook with a heel for the wire.",
       varies: "The loose end of the wire, the grip and height of the posts, and the places of keyboard and cradle.", astra: null, luna: null },
+    { id: "dispense-the-blister-tablets", code: null, name: "Press tablets out of a blister pack", setting: "Hospital", body: "One arm", changes: 5, diy: 2, dur: 264.3,
+      goal: "Press the two marked tablets out of a blister pack without breaking them, and bring each one to its own cup.",
+      why: "The tablet moves under the first pressure. If it is not in line with the opening, the edge chips it before the foil gives way.",
+      tools: "A collar that moves the strip and the cups, and a hollow driver for the press.",
+      varies: "Where each tablet rests, when the dome snaps, and how much load opens the foil.", astra: null, luna: null },
   ]
 };
